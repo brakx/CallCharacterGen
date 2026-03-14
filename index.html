@@ -1,0 +1,3459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Call of Cthulhu — Character Creator</title>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Special+Elite&family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+<style>
+/* ============================================================
+   THEME VARIABLES — 4 themes × light/dark
+   ============================================================ */
+
+/* ── GOTHIC (default, always dark) ── */
+:root,
+body.theme-gothic {
+  --bg: #1a0f0a;
+  --bg2: #120a06;
+  --panel: #1f1209;
+  --panel2: #261508;
+  --border: #4a2a10;
+  --border2: #6b3a18;
+  --fg: #c8a882;
+  --fg2: #e8c89a;
+  --accent: #8b2500;
+  --accent2: #c84a00;
+  --accent3: #ff6a20;
+  --muted: #6a5040;
+  --occ-bg: rgba(139,37,0,0.18);
+  --occ-border: #8b2500;
+  --font-display: 'UnifrakturMaguntia', cursive;
+  --font-body: 'Crimson Text', serif;
+  --font-ui: 'Crimson Text', serif;
+  --header-bg: linear-gradient(180deg, #0a0502 0%, #1a0f0a 100%);
+  --texture: repeating-linear-gradient(45deg,transparent,transparent 2px,rgba(0,0,0,0.03) 2px,rgba(0,0,0,0.03) 4px);
+  --toggle-bg: #3a1a08;
+  --toggle-knob: #ff6a20;
+}
+
+/* Gothic dark = same palette (it's already dark) */
+body.theme-gothic.dark-mode {
+  --bg: #0d0703;
+  --bg2: #080401;
+  --panel: #130804;
+  --panel2: #1a0c05;
+  --border: #3a1e08;
+  --border2: #5a2e10;
+  --fg: #d8b892;
+  --fg2: #f0d8aa;
+  --accent3: #ff7a30;
+  --muted: #7a6050;
+  --toggle-bg: #5a2a10;
+}
+
+/* ── PARCHMENT light ── */
+body.theme-parchment {
+  --bg: #f0e6c8;
+  --bg2: #e8dab8;
+  --panel: #faf4e4;
+  --panel2: #f5edd0;
+  --border: #b8966a;
+  --border2: #8a6a40;
+  --fg: #2a1a08;
+  --fg2: #1a0e04;
+  --accent: #6b2a00;
+  --accent2: #8b3a00;
+  --accent3: #aa4a00;
+  --muted: #8a7050;
+  --occ-bg: rgba(107,42,0,0.10);
+  --occ-border: #6b2a00;
+  --font-display: 'UnifrakturMaguntia', cursive;
+  --font-body: 'Crimson Text', serif;
+  --font-ui: 'Crimson Text', serif;
+  --header-bg: linear-gradient(180deg, #c4a858 0%, #d8c490 100%);
+  --texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  --toggle-bg: #c8a870;
+  --toggle-knob: #6b2a00;
+}
+
+/* ── PARCHMENT dark ── */
+body.theme-parchment.dark-mode {
+  --bg: #1e1508;
+  --bg2: #150e04;
+  --panel: #261a0a;
+  --panel2: #2e200e;
+  --border: #5a3a18;
+  --border2: #7a5028;
+  --fg: #d8b882;
+  --fg2: #ead0a0;
+  --accent: #a05820;
+  --accent2: #c07030;
+  --accent3: #e09050;
+  --muted: #7a6040;
+  --occ-bg: rgba(160,88,32,0.18);
+  --occ-border: #a05820;
+  --header-bg: linear-gradient(180deg, #0e0804 0%, #1e1508 100%);
+  --texture: repeating-linear-gradient(45deg,transparent,transparent 2px,rgba(0,0,0,0.04) 2px,rgba(0,0,0,0.04) 4px);
+  --toggle-bg: #5a3a18;
+  --toggle-knob: #e09050;
+}
+
+/* ── CLEAN light ── */
+body.theme-clean {
+  --bg: #f4f6f8;
+  --bg2: #e8ecf0;
+  --panel: #ffffff;
+  --panel2: #f0f4f8;
+  --border: #d0d8e0;
+  --border2: #a0b0c0;
+  --fg: #1a2530;
+  --fg2: #0a1520;
+  --accent: #1a5080;
+  --accent2: #2a70a8;
+  --accent3: #2a80cc;
+  --muted: #708090;
+  --occ-bg: rgba(26,80,128,0.07);
+  --occ-border: #1a5080;
+  --font-display: 'Rajdhani', sans-serif;
+  --font-body: 'Rajdhani', sans-serif;
+  --font-ui: 'Rajdhani', sans-serif;
+  --header-bg: linear-gradient(135deg, #1a3a5a 0%, #1a6090 100%);
+  --texture: none;
+  --toggle-bg: #d0dce8;
+  --toggle-knob: #1a5080;
+}
+
+/* ── CLEAN dark ── */
+body.theme-clean.dark-mode {
+  --bg: #0e1520;
+  --bg2: #080e18;
+  --panel: #141e2c;
+  --panel2: #1a2638;
+  --border: #2a3848;
+  --border2: #3a5068;
+  --fg: #c0d0e0;
+  --fg2: #e0eaf4;
+  --accent: #3a80c0;
+  --accent2: #4a98d8;
+  --accent3: #60b0f0;
+  --muted: #607080;
+  --occ-bg: rgba(58,128,192,0.14);
+  --occ-border: #3a80c0;
+  --header-bg: linear-gradient(135deg, #080e18 0%, #0e1a2e 100%);
+  --toggle-bg: #2a3848;
+  --toggle-knob: #60b0f0;
+}
+
+/* ── TYPEWRITER light ── */
+body.theme-typewriter {
+  --bg: #e8e0d0;
+  --bg2: #ddd5c4;
+  --panel: #f0e8d8;
+  --panel2: #e8dfc8;
+  --border: #8a7860;
+  --border2: #6a5840;
+  --fg: #1a1410;
+  --fg2: #0a0806;
+  --accent: #3a2a1a;
+  --accent2: #5a4030;
+  --accent3: #7a5840;
+  --muted: #6a5848;
+  --occ-bg: rgba(58,42,26,0.10);
+  --occ-border: #3a2a1a;
+  --font-display: 'Special Elite', cursive;
+  --font-body: 'Special Elite', cursive;
+  --font-ui: 'Share Tech Mono', monospace;
+  --header-bg: linear-gradient(180deg, #2a1e14 0%, #3a2a1a 100%);
+  --texture: repeating-linear-gradient(0deg,transparent,transparent 28px,rgba(58,42,26,0.06) 28px,rgba(58,42,26,0.06) 29px);
+  --toggle-bg: #c8bea8;
+  --toggle-knob: #3a2a1a;
+}
+
+/* ── TYPEWRITER dark ── */
+body.theme-typewriter.dark-mode {
+  --bg: #181210;
+  --bg2: #100c0a;
+  --panel: #201810;
+  --panel2: #281e16;
+  --border: #4a3828;
+  --border2: #6a5038;
+  --fg: #c8b8a0;
+  --fg2: #e0ceb0;
+  --accent: #8a6848;
+  --accent2: #aa8858;
+  --accent3: #c8a870;
+  --muted: #7a6858;
+  --occ-bg: rgba(138,104,72,0.18);
+  --occ-border: #8a6848;
+  --header-bg: linear-gradient(180deg, #080604 0%, #181210 100%);
+  --texture: repeating-linear-gradient(0deg,transparent,transparent 28px,rgba(200,168,112,0.04) 28px,rgba(200,168,112,0.04) 29px);
+  --toggle-bg: #4a3828;
+  --toggle-knob: #c8a870;
+}
+
+/* ── DEEP ONE GREEN (light) ── */
+body.theme-green {
+  --bg: #0d1a10;
+  --bg2: #081208;
+  --panel: #0f2010;
+  --panel2: #132814;
+  --border: #1a3d1a;
+  --border2: #2a6030;
+  --fg: #8fcc7a;
+  --fg2: #b8e8a0;
+  --accent: #2a7a30;
+  --accent2: #3aaa40;
+  --accent3: #4fd860;
+  --muted: #4a7a50;
+  --occ-bg: rgba(42,122,48,0.18);
+  --occ-border: #2a6030;
+  --font-display: 'UnifrakturMaguntia', cursive;
+  --font-body: 'IM Fell English', serif;
+  --font-ui: 'Share Tech Mono', monospace;
+  --header-bg: linear-gradient(180deg, #010a02 0%, #0a1e0c 100%);
+  --texture: repeating-linear-gradient(175deg,transparent,transparent 80px,rgba(60,180,70,0.03) 80px,rgba(60,180,70,0.03) 81px);
+  --toggle-bg: #1a3d1a;
+  --toggle-knob: #4fd860;
+}
+
+/* ── DEEP ONE GREEN dark (always dark — light variant is identical) ── */
+body.theme-green.dark-mode {
+  --bg: #020a03;
+  --bg2: #010601;
+  --panel: #061008;
+  --panel2: #0a180a;
+  --border: #153018;
+  --border2: #1e5022;
+  --fg: #60cc50;
+  --fg2: #90ee70;
+  --accent: #1a6020;
+  --accent2: #2a8a30;
+  --accent3: #40d050;
+  --muted: #306838;
+  --occ-bg: rgba(30,80,34,0.28);
+  --occ-border: #1e5022;
+  --header-bg: linear-gradient(180deg, #000301 0%, #020a03 100%);
+  --texture: repeating-linear-gradient(175deg,transparent,transparent 80px,rgba(40,160,50,0.05) 80px,rgba(40,160,50,0.05) 81px);
+  --toggle-bg: #102012;
+  --toggle-knob: #40d050;
+}
+
+/* ── STEAMPUNK (light) ── */
+body.theme-steampunk {
+  --bg: #c8b890;
+  --bg2: #b8a880;
+  --panel: #d8c898;
+  --panel2: #c8b888;
+  --border: #7a5c30;
+  --border2: #5a3c18;
+  --fg: #1e1208;
+  --fg2: #0a0800;
+  --accent: #7a4010;
+  --accent2: #9a6020;
+  --accent3: #c87820;
+  --muted: #5a4828;
+  --occ-bg: rgba(122,64,16,0.13);
+  --occ-border: #7a4010;
+  --font-display: 'UnifrakturMaguntia', cursive;
+  --font-body: 'IM Fell English', serif;
+  --font-ui: 'Share Tech Mono', monospace;
+  --header-bg: linear-gradient(180deg, #1a0e04 0%, #2e1a08 100%);
+  --texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='20' cy='20' r='1' fill='rgba(90,60,20,0.12)'/%3E%3Ccircle cx='0' cy='0' r='1' fill='rgba(90,60,20,0.12)'/%3E%3Ccircle cx='40' cy='0' r='1' fill='rgba(90,60,20,0.12)'/%3E%3Ccircle cx='0' cy='40' r='1' fill='rgba(90,60,20,0.12)'/%3E%3Ccircle cx='40' cy='40' r='1' fill='rgba(90,60,20,0.12)'/%3E%3C/svg%3E");
+  --toggle-bg: #7a5c30;
+  --toggle-knob: #c87820;
+}
+
+/* ── STEAMPUNK dark ── */
+body.theme-steampunk.dark-mode {
+  --bg: #1a1206;
+  --bg2: #120c02;
+  --panel: #201808;
+  --panel2: #281e0c;
+  --border: #4a3010;
+  --border2: #6a4818;
+  --fg: #d4a870;
+  --fg2: #e8c890;
+  --accent: #8a5a20;
+  --accent2: #aa7830;
+  --accent3: #cc9840;
+  --muted: #7a6040;
+  --occ-bg: rgba(138,90,32,0.2);
+  --occ-border: #8a5a20;
+  --header-bg: linear-gradient(180deg, #060400 0%, #120c02 100%);
+  --texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='20' cy='20' r='1' fill='rgba(200,152,64,0.08)'/%3E%3Ccircle cx='0' cy='0' r='1' fill='rgba(200,152,64,0.08)'/%3E%3Ccircle cx='40' cy='0' r='1' fill='rgba(200,152,64,0.08)'/%3E%3Ccircle cx='0' cy='40' r='1' fill='rgba(200,152,64,0.08)'/%3E%3Ccircle cx='40' cy='40' r='1' fill='rgba(200,152,64,0.08)'/%3E%3C/svg%3E");
+  --toggle-bg: #4a3010;
+  --toggle-knob: #cc9840;
+}
+
+body.theme-green .site-header h1,
+body.theme-steampunk .site-header h1 { color: #fff; text-shadow: 0 0 20px currentColor; letter-spacing: 3px; }
+body.theme-green .site-header p { color: rgba(100,220,100,0.6); }
+body.theme-steampunk .site-header p { color: rgba(220,170,100,0.7); }
+
+
+
+/* ============================================================
+   BASE RESET & LAYOUT
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg);
+  background-image: var(--texture);
+  color: var(--fg);
+  font-size: 16px;
+  line-height: 1.5;
+  transition: background-color 0.4s, color 0.4s;
+  min-height: 100vh;
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.site-header {
+  background: var(--header-bg);
+  padding: 24px 20px 20px;
+  text-align: center;
+  border-bottom: 3px solid var(--border2);
+  position: relative;
+  overflow: hidden;
+}
+
+.site-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(139,37,0,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.site-header h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 5vw, 3.2rem);
+  color: var(--fg2);
+  letter-spacing: 2px;
+  text-shadow: 0 0 30px rgba(200,74,0,0.4), 2px 2px 0 rgba(0,0,0,0.5);
+  position: relative;
+}
+
+body.theme-clean .site-header h1,
+body.theme-typewriter .site-header h1 {
+  color: #fff;
+  text-shadow: none;
+  letter-spacing: 4px;
+}
+
+.site-header p {
+  font-style: italic;
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-top: 4px;
+  position: relative;
+}
+
+body.theme-clean .site-header p { color: rgba(255,255,255,0.6); }
+
+/* ============================================================
+   THEME BAR
+   ============================================================ */
+.theme-bar {
+  background: var(--panel2);
+  border-bottom: 1px solid var(--border);
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.82rem;
+  font-family: var(--font-ui);
+}
+
+.theme-bar label { color: var(--muted); text-transform: uppercase; letter-spacing: 1px; font-size: 0.75rem; }
+
+.theme-bar select {
+  background: var(--bg);
+  border: 1px solid var(--border2);
+  color: var(--fg);
+  padding: 3px 8px;
+  border-radius: 3px;
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+/* Dark mode toggle pill */
+.dark-toggle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: auto;
+  cursor: pointer;
+  user-select: none;
+}
+
+.dark-toggle-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+
+.dark-toggle-track {
+  width: 40px;
+  height: 22px;
+  border-radius: 11px;
+  background: var(--toggle-bg, var(--border2));
+  position: relative;
+  transition: background 0.25s;
+  border: 1px solid var(--border2);
+  flex-shrink: 0;
+}
+
+.dark-toggle-track::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--toggle-knob, var(--fg));
+  transition: transform 0.25s, background 0.25s;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+}
+
+body.dark-mode .dark-toggle-track::after {
+  transform: translateX(18px);
+}
+
+.dark-toggle-icon {
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+/* ============================================================
+   MAIN LAYOUT
+   ============================================================ */
+.main-wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ============================================================
+   PANELS
+   ============================================================ */
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+  transition: background 0.4s, border-color 0.4s;
+}
+
+.panel-header {
+  background: var(--panel2);
+  border-bottom: 1px solid var(--border);
+  padding: 9px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.panel-header h2 {
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--accent3);
+  font-weight: 600;
+  flex: 1;
+}
+
+.panel-toggle {
+  color: var(--muted);
+  font-size: 0.75rem;
+  transition: transform 0.2s;
+}
+
+.panel.collapsed .panel-toggle { transform: rotate(-90deg); }
+.panel.collapsed .panel-body { display: none; }
+
+.panel-body { padding: 16px; }
+
+/* ============================================================
+   FORM ELEMENTS
+   ============================================================ */
+label {
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--muted);
+  display: block;
+  margin-bottom: 3px;
+}
+
+input[type="text"],
+input[type="number"],
+select,
+textarea {
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  background: var(--bg2);
+  color: var(--fg2);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 5px 8px;
+  transition: border-color 0.2s, background 0.2s;
+  width: 100%;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent2);
+  background: var(--bg);
+}
+
+input[readonly] {
+  opacity: 0.75;
+  cursor: default;
+}
+
+textarea { resize: vertical; min-height: 72px; line-height: 1.5; }
+
+button {
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 6px 14px;
+  background: var(--panel2);
+  color: var(--fg);
+  border: 1px solid var(--border2);
+  border-radius: 3px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  white-space: nowrap;
+}
+
+button:hover {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+button.primary {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+button.primary:hover { background: var(--accent2); border-color: var(--accent2); }
+
+/* ============================================================
+   GRID HELPERS
+   ============================================================ */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.field { display: flex; flex-direction: column; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin-bottom: 10px; }
+.row .field { flex: 1; min-width: 100px; }
+
+/* ============================================================
+   CHARACTER INFO
+   ============================================================ */
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 80px 1fr 1fr;
+  gap: 12px;
+  align-items: end;
+}
+
+.name-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  align-items: end;
+}
+
+#ageChoiceGrid {
+  display: none;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 10px;
+  padding: 10px;
+  background: var(--occ-bg);
+  border: 1px solid var(--occ-border);
+  border-radius: 3px;
+}
+
+/* ============================================================
+   PORTRAIT
+   ============================================================ */
+.portrait-section { display: flex; gap: 16px; align-items: flex-start; }
+
+#portraitPreview {
+  width: 110px;
+  height: 148px;
+  object-fit: cover;
+  border: 2px solid var(--border2);
+  border-radius: 3px;
+  background: var(--bg2);
+  display: block;
+  flex-shrink: 0;
+}
+
+.portrait-controls { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+
+/* ============================================================
+   STATS TABLE
+   ============================================================ */
+.stats-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+}
+
+.stats-table th {
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.7rem;
+  color: var(--accent3);
+  padding: 5px 8px;
+  border-bottom: 2px solid var(--border2);
+  text-align: left;
+}
+
+.stats-table td {
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.stats-table td:first-child {
+  font-weight: 600;
+  color: var(--fg2);
+  width: 60px;
+}
+
+.stats-table input {
+  width: 70px;
+  font-size: 0.88rem;
+  padding: 3px 6px;
+  text-align: center;
+}
+
+/* Half / Fifth read-only columns */
+.stats-table input.stat-derived {
+  width: 48px;
+  font-size: 0.8rem;
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  padding: 2px 4px;
+  cursor: default;
+}
+
+/* Tooltip on stat name in table */
+.stats-table td:first-child .has-tip {
+  font-weight: 600;
+  color: var(--fg2);
+}
+
+.derived-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.derived-grid .field label { font-size: 0.7rem; }
+.derived-grid input { text-align: center; font-size: 0.9rem; }
+
+/* ============================================================
+   SKILLS
+   ============================================================ */
+.skills-cat {
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+
+.skills-cat-header {
+  background: var(--panel2);
+  padding: 7px 12px;
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--accent3);
+  cursor: pointer;
+  user-select: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.skills-cat-header:hover { background: var(--border); }
+
+.skills-cat-body { padding: 8px; display: block; }
+
+.skill-col-headers {
+  display: grid;
+  grid-template-columns: 2fr 55px 55px 55px 60px 24px;
+  gap: 4px;
+  padding: 2px 4px;
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.skill-row {
+  display: grid;
+  grid-template-columns: 2fr 55px 55px 55px 60px 24px;
+  gap: 4px;
+  align-items: center;
+  padding: 2px 4px;
+  border-radius: 2px;
+  transition: background 0.15s;
+}
+
+.skill-row:hover { background: rgba(255,255,255,0.03); }
+.skill-row.occ-skill { background: var(--occ-bg); border-left: 2px solid var(--occ-border); }
+
+.skill-row .skill-name {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--fg);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding-left: 2px;
+}
+
+.skill-row input {
+  padding: 2px 4px;
+  font-size: 0.82rem;
+  text-align: center;
+  width: 100%;
+}
+
+.skill-row .skill-total {
+  font-weight: 600;
+  color: var(--fg2);
+  background: var(--bg2);
+}
+
+.skill-add-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border);
+}
+
+.skill-add-row select {
+  flex: 1;
+  font-size: 0.8rem;
+  padding: 3px 6px;
+}
+
+.spec-group {
+  margin-left: 16px;
+  margin-top: 2px;
+}
+
+/* ============================================================
+   INVENTORY TABS
+   ============================================================ */
+.inv-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 12px;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 0;
+}
+
+.inv-tab {
+  padding: 6px 16px;
+  border-radius: 3px 3px 0 0;
+  border: 1px solid transparent;
+  border-bottom: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.82rem;
+  margin-bottom: -2px;
+  letter-spacing: 0.5px;
+}
+
+.inv-tab:hover { color: var(--fg); background: var(--panel2); }
+
+.inv-tab.active {
+  background: var(--panel);
+  color: var(--accent3);
+  border-color: var(--border);
+  border-bottom-color: var(--panel);
+}
+
+.catalog-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 8px 10px;
+  margin-bottom: 4px;
+}
+
+.catalog-bar label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--muted);
+  display: inline;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.catalog-bar select {
+  flex: 1;
+  min-width: 130px;
+  font-size: 0.8rem;
+  padding: 4px 6px;
+}
+
+/* ============================================================
+   WEAPONS & ITEMS
+   ============================================================ */
+.weapon-header-row,
+.item-header-row {
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--muted);
+  padding: 2px 4px;
+  margin-bottom: 4px;
+}
+
+/* name / skill / dmg / range / uses / ammo / mal / cost / remove */
+.weapon-header-row { display: grid; grid-template-columns: 1.6fr 1fr 0.9fr 0.7fr 0.6fr 0.7fr 0.5fr 0.6fr 26px; gap: 4px; }
+.item-header-row   { display: grid; grid-template-columns: 1.8fr 0.4fr 0.7fr 1.6fr 26px; gap: 4px; }
+
+.weapon-row {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 0.9fr 0.7fr 0.6fr 0.7fr 0.5fr 0.6fr 26px;
+  gap: 4px;
+  margin-bottom: 4px;
+  align-items: center;
+}
+
+.item-row {
+  display: grid;
+  grid-template-columns: 1.8fr 0.4fr 0.7fr 1.6fr 26px;
+  gap: 4px;
+  margin-bottom: 4px;
+  align-items: center;
+}
+
+.weapon-row input, .weapon-row select,
+.item-row input {
+  font-size: 0.8rem;
+  padding: 3px 5px;
+}
+
+.remove-btn {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  font-size: 0.75rem;
+  text-align: center;
+  letter-spacing: 0;
+  line-height: 22px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   MAGIC / SPELLS TAB
+   ============================================================ */
+.magic-lore-note {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: var(--occ-bg);
+  border: 1px solid var(--occ-border);
+  border-radius: 3px;
+  padding: 10px 12px;
+  font-size: 0.82rem;
+  color: var(--fg);
+  line-height: 1.5;
+}
+
+.magic-lore-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+
+.spell-header-row {
+  display: grid;
+  grid-template-columns: 1.8fr 0.6fr 0.6fr 0.8fr 0.6fr 2fr 26px;
+  gap: 4px;
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--muted);
+  padding: 2px 4px;
+  margin-bottom: 4px;
+}
+
+.spell-row {
+  display: grid;
+  grid-template-columns: 1.8fr 0.6fr 0.6fr 0.8fr 0.6fr 2fr 26px;
+  gap: 4px;
+  margin-bottom: 5px;
+  align-items: center;
+}
+
+.spell-row input[type="text"],
+.spell-row input[type="number"] {
+  font-size: 0.8rem;
+  padding: 3px 5px;
+  width: 100%;
+}
+
+/* First-cast checkbox column — center it */
+.spell-row .spell-firstcast {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.spell-row .spell-firstcast input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: var(--accent3);
+}
+
+/* Learned / not-yet-cast visual distinction */
+.spell-row.first-cast-done {
+  opacity: 0.75;
+}
+
+.spell-row.first-cast-done .spell-name-input {
+  color: var(--muted);
+  text-decoration: line-through var(--muted) 1px;
+}
+
+/* ============================================================
+   SAVE/LOAD BAR
+   ============================================================ */
+.action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+/* ============================================================
+   DECORATIVE DIVIDER
+   ============================================================ */
+.divider {
+  text-align: center;
+  color: var(--muted);
+  font-size: 1.1rem;
+  letter-spacing: 8px;
+  margin: 4px 0;
+  opacity: 0.5;
+}
+
+/* ── CREATION METHOD TABS ───────────────────────────────── */
+.creation-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 12px;
+  border-bottom: 2px solid var(--border2);
+  padding-bottom: 0;
+}
+
+.creation-tab {
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  padding: 6px 18px;
+  background: transparent;
+  border: 1px solid var(--border2);
+  border-bottom: none;
+  border-radius: 4px 4px 0 0;
+  color: var(--muted);
+  cursor: pointer;
+  position: relative;
+  bottom: -2px;
+  transition: background 0.15s, color 0.15s;
+}
+
+.creation-tab.active {
+  background: var(--panel2);
+  color: var(--accent3);
+  border-color: var(--border2);
+  border-bottom: 2px solid var(--panel2);
+}
+
+.creation-tab:hover:not(.active) { background: var(--panel2); color: var(--fg); }
+
+.creation-method-body { margin-bottom: 10px; }
+
+/* ── POINT BUY UI ───────────────────────────────────────── */
+.pb-info-bar {
+  background: var(--occ-bg);
+  border: 1px solid var(--occ-border);
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-size: 0.82rem;
+  color: var(--fg);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.pb-budget-bar {
+  height: 6px;
+  background: var(--border2);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.pb-budget-fill {
+  height: 100%;
+  background: var(--accent3);
+  border-radius: 3px;
+  transition: width 0.2s, background 0.2s;
+}
+
+.pb-budget-fill.warning { background: #e0a020; }
+.pb-budget-fill.danger  { background: #c0392b; }
+
+/* Point buy stepper inside the stat table raw-roll cell */
+.pb-stepper {
+  display: none;
+  align-items: center;
+  gap: 3px;
+}
+
+.pb-stepper button {
+  width: 22px; height: 22px;
+  padding: 0; font-size: 0.9rem;
+  line-height: 20px; text-align: center;
+  border-radius: 3px;
+  letter-spacing: 0;
+}
+
+body.pb-mode .pb-stepper   { display: flex; }
+body.pb-mode .roll-only    { display: none; }
+body:not(.pb-mode) .pb-stepper { display: none; }
+
+/* Stat row min/max indicators in PB mode */
+body.pb-mode .stats-table input#statSTR_raw,
+body.pb-mode .stats-table input#statCON_raw,
+body.pb-mode .stats-table input#statDEX_raw,
+body.pb-mode .stats-table input#statAPP_raw,
+body.pb-mode .stats-table input#statPOW_raw,
+body.pb-mode .stats-table input#statSIZ_raw,
+body.pb-mode .stats-table input#statINT_raw,
+body.pb-mode .stats-table input#statEDU_raw {
+  text-align: center;
+  background: transparent;
+  pointer-events: none;
+  border-color: var(--border);
+}
+
+
+.has-tip {
+  position: relative;
+  cursor: help;
+  border-bottom: 1px dotted var(--muted);
+  display: inline-block;
+}
+
+.tip-box {
+  display: none;
+  position: absolute;
+  z-index: 999;
+  left: 0;
+  top: calc(100% + 6px);
+  width: 280px;
+  background: var(--panel2);
+  border: 1px solid var(--border2);
+  border-radius: 4px;
+  padding: 10px 12px;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--fg);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.45);
+  pointer-events: none;
+}
+
+.tip-box strong {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--accent3);
+  margin-bottom: 4px;
+  font-style: normal;
+}
+
+.tip-box em {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 5px;
+  font-style: italic;
+}
+
+.has-tip:hover .tip-box,
+.has-tip:focus .tip-box { display: block; }
+
+/* Flip tooltip if near right edge */
+.has-tip.tip-right .tip-box { left: auto; right: 0; }
+
+/* Skill row name hover */
+.skill-name.has-tip { border-bottom: 1px dotted var(--muted); }
+
+/* Occ skill points hint bar */
+.occ-pts-bar {
+  background: var(--occ-bg);
+  border: 1px solid var(--occ-border);
+  border-radius: 3px;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  color: var(--fg);
+  margin-bottom: 10px;
+  display: none;
+}
+.occ-pts-bar.visible { display: block; }
+.occ-pts-bar strong { color: var(--accent3); }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 640px) {
+  .info-grid { grid-template-columns: 1fr 1fr; }
+  .grid-3 { grid-template-columns: 1fr 1fr; }
+  .grid-4 { grid-template-columns: 1fr 1fr; }
+  .weapon-row { grid-template-columns: 1fr 1fr 0.8fr 28px; }
+  .weapon-header-row { display: none; }
+}
+
+/* ============================================================
+   PDF EXPORT BUTTON
+   ============================================================ */
+.pdf-export-btn {
+  margin-left: auto;
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  padding: 5px 14px;
+  background: var(--accent);
+  color: #fff;
+  border: 1px solid var(--border2);
+  border-radius: 3px;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  transition: background 0.15s;
+}
+.pdf-export-btn:hover { background: var(--accent2); }
+
+/* ============================================================
+   RULES REFERENCE TABS
+   ============================================================ */
+.rules-panel {
+  background: var(--panel);
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  margin-bottom: 18px;
+  overflow: hidden;
+}
+
+.rules-tabs {
+  display: flex;
+  align-items: stretch;
+  background: var(--bg2);
+  border-bottom: 2px solid var(--border2);
+  gap: 0;
+  overflow-x: auto;
+}
+
+.rules-tab {
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  padding: 9px 16px;
+  background: transparent;
+  border: none;
+  border-right: 1px solid var(--border);
+  color: var(--muted);
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s;
+}
+
+.rules-tab.active {
+  background: var(--panel);
+  color: var(--accent3);
+  border-bottom: 2px solid var(--panel);
+  margin-bottom: -2px;
+}
+
+.rules-tab:hover:not(.active) { background: var(--panel2); color: var(--fg); }
+
+.rules-tab-close {
+  margin-left: auto;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  padding: 9px 12px;
+  background: transparent;
+  border: none;
+  border-left: 1px solid var(--border);
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.rules-tab-close:hover { color: var(--fg); background: var(--panel2); }
+
+.rules-body {
+  padding: 16px 20px 18px;
+}
+
+.rules-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+@media (max-width: 700px) {
+  .rules-cols { grid-template-columns: 1fr; }
+}
+
+.rules-col h3 {
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--accent3);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 4px;
+  margin: 14px 0 7px;
+}
+.rules-col h3:first-child { margin-top: 0; }
+
+.rules-col p, .rules-col li {
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--fg);
+}
+
+.rules-col ul, .rules-col ol {
+  padding-left: 18px;
+  margin: 5px 0 8px;
+}
+
+.rules-col li { margin-bottom: 3px; }
+
+.rules-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+  margin: 6px 0 10px;
+}
+
+.rules-table th {
+  background: var(--bg2);
+  color: var(--accent3);
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  padding: 4px 7px;
+  text-align: left;
+  border-bottom: 1px solid var(--border2);
+}
+
+.rules-table td {
+  padding: 3px 7px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  color: var(--fg);
+}
+
+.rules-table tr:last-child td { border-bottom: none; }
+
+.rules-note {
+  font-size: 0.75rem !important;
+  color: var(--muted) !important;
+  font-style: italic;
+  margin-top: 4px !important;
+}
+
+/* Collapsed state */
+.rules-panel.collapsed .rules-body,
+.rules-panel.collapsed .rules-tabs .rules-tab { display: none; }
+.rules-panel.collapsed .rules-tab-close { margin-left: 0; border-left: none; }
+
+/* ============================================================
+   PRINT / PDF EXPORT STYLESHEET
+   ============================================================ */
+@media print {
+  /* Hide all UI chrome */
+  .theme-bar, .action-bar, .panel-toggle, .rules-panel,
+  .skill-add-row, .catalog-bar, .pb-stepper, .creation-tabs,
+  #creationBuy, .remove-btn, #portraitFile, .pdf-export-btn,
+  .occ-pts-bar, .magic-lore-note button { display: none !important; }
+
+  /* Reset to clean white background regardless of theme */
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body {
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 9pt !important;
+    font-family: 'Times New Roman', serif !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .site-header {
+    background: #fff !important;
+    border-bottom: 2pt solid #000 !important;
+    padding: 8pt 0 6pt !important;
+    text-align: center;
+  }
+
+  .site-header h1 {
+    font-size: 22pt !important;
+    color: #000 !important;
+    text-shadow: none !important;
+    letter-spacing: 3px;
+  }
+
+  .site-header p {
+    font-size: 9pt !important;
+    color: #444 !important;
+    margin-top: 2pt;
+  }
+
+  .main-wrap {
+    max-width: 100% !important;
+    padding: 0 8pt !important;
+    margin: 0 !important;
+  }
+
+  /* All panels visible and flat */
+  .panel {
+    box-shadow: none !important;
+    border: 1pt solid #ccc !important;
+    background: #fff !important;
+    margin-bottom: 6pt !important;
+    break-inside: avoid;
+  }
+
+  .panel-body { padding: 6pt 8pt !important; }
+
+  .panel-header {
+    background: #f0f0f0 !important;
+    padding: 4pt 8pt !important;
+    border-bottom: 1pt solid #ccc !important;
+  }
+
+  .panel-header h2 {
+    font-size: 11pt !important;
+    color: #000 !important;
+  }
+
+  /* Stats table */
+  .stats-table { font-size: 8pt !important; }
+  .stats-table input, .stats-table .stat-derived {
+    border: none !important;
+    background: transparent !important;
+    font-size: 8pt !important;
+    width: 40pt !important;
+  }
+
+  /* Derived grid */
+  .derived-grid { gap: 4pt !important; }
+  .derived-grid input {
+    border-bottom: 1pt solid #999 !important;
+    background: transparent !important;
+    font-size: 9pt !important;
+  }
+
+  /* Skills */
+  .skills-section { columns: 2; column-gap: 12pt; }
+  .skills-cat { break-inside: avoid; }
+  .skill-row input {
+    border: none !important;
+    border-bottom: 0.5pt solid #bbb !important;
+    background: transparent !important;
+    font-size: 7.5pt !important;
+    width: 28pt !important;
+  }
+  .skill-name { font-size: 7.5pt !important; }
+
+  /* Weapons & items */
+  .weapon-row input, .item-row input, .spell-row input {
+    border: none !important;
+    border-bottom: 0.5pt solid #bbb !important;
+    background: transparent !important;
+    font-size: 7.5pt !important;
+  }
+
+  /* Portrait */
+  #portraitPreview {
+    max-width: 80pt !important;
+    max-height: 100pt !important;
+  }
+
+  /* Tooltips: never show in print */
+  .tip-box { display: none !important; }
+
+  /* Has-tip underline gone in print */
+  .has-tip { border-bottom: none !important; }
+
+  /* Force page break before Skills section */
+  #panelSkills { break-before: page; }
+
+  /* Force page break before Inventory section */
+  #panelInventory { break-before: page; }
+}
+</style>
+</head>
+<body class="theme-gothic">
+
+<!-- HEADER -->
+<header class="site-header">
+  <h1>Call of Cthulhu</h1>
+  <p>Investigator Character Creator — 7th Edition</p>
+</header>
+
+<!-- THEME BAR -->
+<div class="theme-bar">
+  <label for="themeSelect">Theme:</label>
+  <select id="themeSelect">
+    <option value="theme-gothic">Gothic / Lovecraftian</option>
+    <option value="theme-parchment">Aged Parchment</option>
+    <option value="theme-clean">Clean &amp; Modern</option>
+    <option value="theme-typewriter">Typewriter</option>
+    <option value="theme-green">Deep One Green</option>
+    <option value="theme-steampunk">Steampunk</option>
+  </select>
+  <div class="dark-toggle" onclick="toggleDarkMode()" title="Toggle dark mode">
+    <span class="dark-toggle-icon">☀️</span>
+    <div class="dark-toggle-track"></div>
+    <span class="dark-toggle-icon">🌙</span>
+    <span class="dark-toggle-label" id="darkModeLabel">Light</span>
+  </div>
+  <button onclick="exportPDF()" class="pdf-export-btn" title="Export character sheet as PDF">📄 Export PDF</button>
+</div>
+
+<div class="main-wrap">
+
+  <!-- ═══════════════════════════════════════════════
+       QUICK RULES REFERENCE TABS
+  ═══════════════════════════════════════════════ -->
+  <div class="rules-panel" id="rulesPanel">
+    <div class="rules-tabs">
+      <button class="rules-tab active" onclick="switchRulesTab('chargen',this)">📖 Character Creation</button>
+      <button class="rules-tab" onclick="switchRulesTab('skills',this)">🎲 Skill Checks</button>
+      <button class="rules-tab" onclick="switchRulesTab('combat',this)">⚔️ Combat &amp; Health</button>
+      <button class="rules-tab" onclick="switchRulesTab('sanity',this)">🌀 Sanity &amp; Magic</button>
+      <button class="rules-tab-close" onclick="toggleRulesPanel()" title="Collapse rules">▲ Hide</button>
+    </div>
+
+    <!-- CHARGEN TAB -->
+    <div id="rtab-chargen" class="rules-body">
+      <div class="rules-cols">
+        <div class="rules-col">
+          <h3>Rolling Characteristics</h3>
+          <p>Eight characteristics define your investigator. Roll each and multiply by 5 to get a percentage value (max 99).</p>
+          <ul>
+            <li><strong>STR, CON, DEX, APP, POW</strong> — Roll <strong>3D6 × 5</strong></li>
+            <li><strong>SIZ, INT, EDU</strong> — Roll <strong>(2D6+6) × 5</strong></li>
+            <li><strong>Luck</strong> — Roll <strong>3D6 × 5</strong> separately (teens roll twice, keep higher)</li>
+          </ul>
+          <h3>Age Modifiers</h3>
+          <table class="rules-table">
+            <tr><th>Age</th><th>Physical Penalty</th><th>EDU Checks</th></tr>
+            <tr><td>15–19</td><td>−5 STR or SIZ (player picks)</td><td>None; Luck rolled twice</td></tr>
+            <tr><td>20–39</td><td>None</td><td>1 check</td></tr>
+            <tr><td>40–49</td><td>−5 STR/CON/DEX/APP</td><td>2 checks</td></tr>
+            <tr><td>50–59</td><td>−10 STR/CON/DEX/APP</td><td>3 checks</td></tr>
+            <tr><td>60–69</td><td>−20 STR/CON/DEX, −15 APP</td><td>4 checks</td></tr>
+            <tr><td>70–79</td><td>−40 STR/CON/DEX, −20 APP</td><td>4 checks</td></tr>
+            <tr><td>80+</td><td>−80 STR/CON/DEX, −25 APP</td><td>4 checks</td></tr>
+          </table>
+          <p class="rules-note">EDU Improvement Check: roll D100. If the result <em>exceeds</em> current EDU, add 1D10 (max 99).</p>
+        </div>
+        <div class="rules-col">
+          <h3>Derived Statistics</h3>
+          <table class="rules-table">
+            <tr><th>Stat</th><th>Formula</th></tr>
+            <tr><td>HP</td><td>(CON + SIZ) ÷ 10, rounded down</td></tr>
+            <tr><td>MP</td><td>POW ÷ 5, rounded down</td></tr>
+            <tr><td>SAN</td><td>= POW at character creation</td></tr>
+            <tr><td>Luck</td><td>3D6 × 5 (separate roll)</td></tr>
+            <tr><td>Move</td><td>7 / 8 / 9 based on DEX/STR vs SIZ; −1 per decade at 40+</td></tr>
+          </table>
+          <h3>Damage Bonus &amp; Build</h3>
+          <table class="rules-table">
+            <tr><th>STR + SIZ</th><th>Damage Bonus</th><th>Build</th></tr>
+            <tr><td>2–64</td><td>−2</td><td>−2</td></tr>
+            <tr><td>65–84</td><td>−1</td><td>−1</td></tr>
+            <tr><td>85–124</td><td>None</td><td>0</td></tr>
+            <tr><td>125–164</td><td>+1D4</td><td>+1</td></tr>
+            <tr><td>165+</td><td>+1D6</td><td>+2</td></tr>
+          </table>
+          <h3>Skill Points</h3>
+          <p>Distribute <strong>Occupation Skill Points</strong> (formula varies by profession — shown when you select one) among your occupation skills. Distribute <strong>INT × 2</strong> Personal Interest Points among any skills you like. No skill may exceed <strong>99%</strong> or be raised above <strong>90%</strong> during character creation.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SKILL CHECKS TAB -->
+    <div id="rtab-skills" class="rules-body" style="display:none;">
+      <div class="rules-cols">
+        <div class="rules-col">
+          <h3>Making a Skill Roll</h3>
+          <p>Roll D100 (percentile). If the result is <em>equal to or less than</em> your skill value, you succeed. The <strong>Half</strong> and <strong>Fifth</strong> values in the characteristics table are your thresholds for harder successes.</p>
+          <table class="rules-table">
+            <tr><th>Result</th><th>Condition</th><th>Effect</th></tr>
+            <tr><td><strong>Critical</strong></td><td>Roll = 01</td><td>Best possible outcome; no fumble can occur</td></tr>
+            <tr><td><strong>Extreme</strong></td><td>Roll ≤ skill ÷ 5</td><td>Exceptional result, maximum damage, unlock special effects</td></tr>
+            <tr><td><strong>Hard</strong></td><td>Roll ≤ skill ÷ 2</td><td>Solid success, required for some opposed rolls</td></tr>
+            <tr><td><strong>Regular</strong></td><td>Roll ≤ skill</td><td>Standard success</td></tr>
+            <tr><td><strong>Failure</strong></td><td>Roll &gt; skill</td><td>No success; Keeper describes what goes wrong</td></tr>
+            <tr><td><strong>Fumble</strong></td><td>Roll = 96–100*</td><td>Worst outcome; weapon jams, spell misfires, etc.</td></tr>
+          </table>
+          <p class="rules-note">*Fumble threshold: 96+ for skills ≤ 50%; 00 only for skills &gt; 50%.</p>
+          <h3>Pushed Rolls</h3>
+          <p>If you fail a skill roll, the Keeper may allow a <strong>Pushed Roll</strong> — one re-attempt, but failure now carries serious consequences (injury, lost item, attracted attention). Not all rolls can be Pushed.</p>
+        </div>
+        <div class="rules-col">
+          <h3>Bonus &amp; Penalty Dice</h3>
+          <p>Some situations grant a <strong>Bonus Die</strong> (advantage) or impose a <strong>Penalty Die</strong> (disadvantage). Roll an extra tens die and use the <em>better</em> tens digit (bonus) or <em>worse</em> tens digit (penalty). Bonus and Penalty dice cancel out 1-for-1.</p>
+          <h3>Opposed Rolls</h3>
+          <p>Both parties roll their relevant skill. Whoever achieves the <em>higher level of success</em> wins. On a tie, the active participant (attacker, initiator) wins.</p>
+          <h3>Spending Luck</h3>
+          <p>After any roll, you may spend Luck points to adjust the result — 1 Luck point shifts the die result by 1. You can spend as many points as needed to turn a failure into a success (or a fumble into a failure). Luck cannot be used on Luck rolls themselves, or on rolls already Pushed.</p>
+          <h3>Group Rolls &amp; Combined Rolls</h3>
+          <p><strong>Group rolls:</strong> one character rolls for the whole group — success helps everyone, failure affects everyone. <strong>Combined rolls:</strong> characters add their skill values (max 90 each) for tasks requiring multiple specialists.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMBAT TAB -->
+    <div id="rtab-combat" class="rules-body" style="display:none;">
+      <div class="rules-cols">
+        <div class="rules-col">
+          <h3>Combat Sequence</h3>
+          <ol>
+            <li><strong>Declare intentions</strong> — all combatants state what they intend to do.</li>
+            <li><strong>Determine order</strong> — highest DEX acts first. Readied firearms fire at DEX+50.</li>
+            <li><strong>Resolve actions</strong> — attack, maneuver, flee, cast spell, or take other actions.</li>
+            <li><strong>Apply damage</strong> — subtract from HP; check for Major Wounds.</li>
+          </ol>
+          <h3>Attacks &amp; Damage</h3>
+          <p>Roll your Fighting or Firearms skill. On a success, roll the weapon's damage plus your Damage Bonus (melee only). An <strong>Extreme success</strong> on an impaling weapon deals maximum damage and rolls the damage dice again.</p>
+          <h3>Dodging</h3>
+          <p>You may attempt to Dodge any melee attack or thrown weapon. You <strong>cannot Dodge bullets</strong> — only <strong>Dive for Cover</strong> (DEX roll; you end up prone). Each Dodge after the first each round takes a Penalty Die.</p>
+          <h3>Fighting Maneuvers</h3>
+          <p>Instead of dealing damage, you can attempt to disarm, knock down, grapple, or throw an opponent. Make an opposed Fighting roll vs. Fighting or STR. Build difference of 2+ gives Penalty Dice; difference of 3+ makes most maneuvers impossible.</p>
+        </div>
+        <div class="rules-col">
+          <h3>Hit Points &amp; Wounds</h3>
+          <table class="rules-table">
+            <tr><th>HP Remaining</th><th>Effect</th></tr>
+            <tr><td>≥ 1</td><td>Fighting normally</td></tr>
+            <tr><td>≤ 2</td><td>Unconscious at end of round</td></tr>
+            <tr><td>0</td><td>Dying — make CON roll each round or die</td></tr>
+            <tr><td>Negative</td><td>Dead</td></tr>
+          </table>
+          <h3>Major Wounds</h3>
+          <p>If you take damage equal to or greater than <strong>half your maximum HP in a single hit</strong>, you suffer a Major Wound. You must make a CON roll or fall unconscious. The Keeper describes a gruesome lasting injury.</p>
+          <h3>First Aid &amp; Healing</h3>
+          <ul>
+            <li><strong>First Aid</strong> (within 1 hour of injury): restores 1D3 HP on success.</li>
+            <li><strong>Medicine:</strong> restores 1D3+1 HP; can treat poison and disease.</li>
+            <li><strong>Natural healing:</strong> 1 HP per day of rest.</li>
+            <li><strong>Major Wounds</strong> take weeks to heal and may leave permanent effects.</li>
+          </ul>
+          <h3>Death</h3>
+          <p>At 0 HP, make a CON roll each round — fail and die. An ally applying First Aid before you fail your last CON roll can stabilize you. At negative HP you are dead immediately.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SANITY & MAGIC TAB -->
+    <div id="rtab-sanity" class="rules-body" style="display:none;">
+      <div class="rules-cols">
+        <div class="rules-col">
+          <h3>Sanity</h3>
+          <p>Starting SAN = POW. It fluctuates constantly. When you witness horrors, make a <strong>SAN roll</strong> (roll D100 ≤ current SAN). Success = minimum loss. Failure = full loss.</p>
+          <table class="rules-table">
+            <tr><th>Situation</th><th>SAN Loss (Fail/Pass)</th></tr>
+            <tr><td>Seeing a corpse</td><td>0/1D3 vs 0/1</td></tr>
+            <tr><td>Seeing a monster (typical)</td><td>0/1D6 vs 1D3</td></tr>
+            <tr><td>Casting a spell</td><td>Varies</td></tr>
+            <tr><td>Seeing a Great Old One</td><td>1D10/1D100 vs 1D10</td></tr>
+          </table>
+          <h3>Bouts of Madness</h3>
+          <ul>
+            <li><strong>Lose 5+ SAN in one roll:</strong> Temporary Insanity — Keeper describes a short breakdown (1D10 rounds).</li>
+            <li><strong>Lose 20%+ of current SAN in one session:</strong> Indefinite Insanity — removed from play; hospitalized for 1D6 months.</li>
+            <li><strong>Reach 0 SAN:</strong> Permanently insane.</li>
+          </ul>
+          <p class="rules-note">Max SAN = 99 minus your Cthulhu Mythos skill rating.</p>
+        </div>
+        <div class="rules-col">
+          <h3>Magic &amp; Spells</h3>
+          <p>Spells are not available at character creation — they are discovered during play from Mythos tomes, cultists, or forbidden rituals.</p>
+          <h3>Magic Points</h3>
+          <p>MP = POW ÷ 5. Spent on casting spells. If MP reach 0, further costs come directly from <strong>Hit Points</strong>. MP regenerate at 1 per hour of rest. A character at 0 MP is unconscious until 1 MP recovers.</p>
+          <h3>Casting Spells</h3>
+          <ol>
+            <li>The <strong>first time</strong> you cast a spell, make a <strong>Hard POW roll</strong> — fail and nothing happens (MP are still spent).</li>
+            <li>After a successful first cast, no roll is needed for subsequent castings.</li>
+            <li>Pay the listed MP and SAN costs.</li>
+            <li>If the spell targets another being, compare POW vs. POW on the Resistance Table (caster's POW × 5 on D100).</li>
+          </ol>
+          <h3>The Resistance Table</h3>
+          <p>When two forces oppose each other, the active party rolls D100 ≤ (active POW − passive POW) × 5 + 50. This governs binding summoned creatures, resisting spells, and contested magical effects.</p>
+          <h3>Cthulhu Mythos Skill</h3>
+          <p>Starts at 0. Every point gained permanently costs 1 SAN. Your maximum possible SAN = 99 − Cthulhu Mythos. At 99 Mythos, the character's mind shatters completely — they become an NPC.</p>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end rules-panel -->
+
+
+  <div class="panel" id="panelInfo">
+    <div class="panel-header" onclick="togglePanel('panelInfo')">
+      <h2>① Investigator Info</h2>
+      <span class="panel-toggle">▾</span>
+    </div>
+    <div class="panel-body">
+
+      <!-- Name row -->
+      <div class="row" style="margin-bottom:14px;">
+        <div class="field" style="flex:2;">
+          <label for="charName">Name</label>
+          <div class="name-row">
+            <input type="text" id="charName" placeholder="Investigator name…"/>
+            <button onclick="generateName()" title="Random name based on region &amp; gender">🎲 Random</button>
+          </div>
+        </div>
+        <div class="field" style="flex:1; min-width:110px;">
+          <label for="charGender">Gender</label>
+          <select id="charGender">
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+            <option value="nonbinary">Non-binary</option>
+          </select>
+        </div>
+        <div class="field" style="width:80px; flex:0 0 80px;">
+          <label for="charAge">Age</label>
+          <input type="number" id="charAge" min="1" max="99" placeholder="—" oninput="onAgeChange()"/>
+        </div>
+      </div>
+
+      <!-- Age choice (teens only) -->
+      <div id="ageChoiceGrid">
+        <div class="field">
+          <label for="agePenalty">Teen Penalty: −5 to which stat?</label>
+          <select id="agePenalty"><option value="STR">STR</option><option value="SIZ">SIZ</option></select>
+        </div>
+        <div class="field" style="justify-content:flex-end;">
+          <p style="font-size:0.75rem;color:var(--muted);margin-top:18px;">Teens also roll Luck twice &amp; keep the higher result (applied automatically).</p>
+        </div>
+      </div>
+
+      <div style="height:12px;"></div>
+
+      <!-- Region / Profession row -->
+      <div class="grid-3" style="margin-bottom:12px;">
+        <div class="field">
+          <label for="charRegion">Region</label>
+          <select id="charRegion">
+            <option value="">— Select Region —</option>
+            <option value="north_america">North American</option>
+            <option value="latin_america">Latin American</option>
+            <option value="europe">European</option>
+            <option value="africa">African</option>
+            <option value="asia">Asian</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="charProfession">Profession</label>
+          <select id="charProfession" onchange="onProfessionChange()">
+            <option value="">— Select Profession —</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="creditRatingRange">Credit Rating Range</label>
+          <input type="text" id="creditRatingRange" readonly placeholder="—"/>
+        </div>
+      </div>
+
+      <!-- Background -->
+      <div class="field">
+        <label for="charBackground">Background / Notes</label>
+        <textarea id="charBackground" placeholder="Personal history, description, connections…"></textarea>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       PORTRAIT
+  ═══════════════════════════════════════════════ -->
+  <div class="panel" id="panelPortrait">
+    <div class="panel-header" onclick="togglePanel('panelPortrait')">
+      <h2>② Portrait</h2>
+      <span class="panel-toggle">▾</span>
+    </div>
+    <div class="panel-body">
+      <div class="portrait-section">
+        <img id="portraitPreview" src="" alt="Portrait"/>
+        <div class="portrait-controls">
+          <div class="field">
+            <label for="portraitUrl">Image URL</label>
+            <div style="display:flex;gap:8px;">
+              <input type="text" id="portraitUrl" placeholder="https://…"/>
+              <button onclick="applyPortraitUrl()">Apply</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="portraitFile">Upload File</label>
+            <input type="file" id="portraitFile" accept="image/*" onchange="onPortraitFile(event)" style="width:auto;background:none;border:none;padding:0;font-size:0.82rem;"/>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       STATS
+  ═══════════════════════════════════════════════ -->
+  <div class="panel" id="panelStats">
+    <div class="panel-header" onclick="togglePanel('panelStats')">
+      <h2>③ Characteristics</h2>
+      <span class="panel-toggle">▾</span>
+    </div>
+    <div class="panel-body">
+
+      <!-- Creation method tabs -->
+      <div class="creation-tabs">
+        <button id="tabRoll" class="creation-tab active" onclick="setCreationMethod('roll')">🎲 Dice Roll</button>
+        <button id="tabBuy"  class="creation-tab"        onclick="setCreationMethod('buy')">🧮 Point Buy</button>
+      </div>
+
+      <!-- ROLL MODE controls -->
+      <div id="creationRoll" class="creation-method-body">
+        <div class="row" style="margin-bottom:10px;gap:8px;">
+          <div class="field" style="width:200px;flex:0 0 auto;">
+            <label for="statMode">Roll Mode</label>
+            <select id="statMode">
+              <option value="raw">Raw (single 3D6×5 roll)</option>
+              <option value="avg">Best of 3 rolls</option>
+            </select>
+          </div>
+          <button class="primary" onclick="rollAllStats()">🎲 Roll All Stats</button>
+          <button onclick="applyAgeModifiers()">Apply Age</button>
+          <button onclick="calcDerived()">Calculate Derived</button>
+        </div>
+      </div>
+
+      <!-- POINT BUY controls -->
+      <div id="creationBuy" class="creation-method-body" style="display:none;">
+        <div class="pb-info-bar">
+          <span>Each stat starts at <strong>40</strong>. You have <strong id="pbRemaining">0</strong> points remaining to spend. Points cost 1-for-1 (e.g., raising STR from 40→50 costs 10). Max any stat: <strong>80</strong>. Min: <strong>15</strong>.</span>
+          <button onclick="resetPointBuy()" style="margin-left:12px;">↺ Reset</button>
+          <button onclick="applyAgeModifiers()" style="margin-left:6px;">Apply Age</button>
+          <button class="primary" onclick="calcDerived()" style="margin-left:6px;">Calculate Derived</button>
+        </div>
+        <div class="pb-budget-bar">
+          <div id="pbBudgetFill" class="pb-budget-fill"></div>
+        </div>
+      </div>
+
+      <table class="stats-table">
+        <thead>
+          <tr>
+            <th>Stat</th>
+            <th>Description</th>
+            <th>Raw Roll</th>
+            <th>Modified</th>
+            <th title="Half value — Hard success threshold">½</th>
+            <th title="One-fifth value — Extreme success threshold">⅕</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="has-tip">STR<span class="tip-box"><strong>Strength (STR)</strong>Raw physical power. Affects your Damage Bonus and Build in melee. Used for climbing, lifting, and forcing objects. Roll: 3D6 × 5.<em>Average human: 50. Half value = Hard success threshold. Fifth value = Extreme success threshold.</em></span></span></td><td style="font-size:0.78rem;color:var(--muted);">Strength</td><td><input type="number" id="statSTR_raw" oninput="syncMod('STR')"/><div class="pb-stepper"><button onclick="pbAdj('STR',-5)">−</button><button onclick="pbAdj('STR',5)">+</button></div></td><td><input type="number" id="statSTR_mod" oninput="syncMod('STR',true)"/></td><td><input type="number" id="statSTR_half" readonly class="stat-derived"/></td><td><input type="number" id="statSTR_fifth" readonly class="stat-derived"/></td></tr>
+          <tr><td><span class="has-tip">CON<span class="tip-box"><strong>Constitution (CON)</strong>Health, hardiness, and stamina. Affects your Hit Points (with SIZ) and resistance to disease, poison, and environmental damage. Roll: 3D6 × 5.<em>Also used for survival rolls when dying. Recover 1 HP/day without a major wound.</em></span></span></td><td style="font-size:0.78rem;color:var(--muted);">Constitution</td><td><input type="number" id="statCON_raw" oninput="syncMod('CON')"/><div class="pb-stepper"><button onclick="pbAdj('CON',-5)">−</button><button onclick="pbAdj('CON',5)">+</button></div></td><td><input type="number" id="statCON_mod" oninput="syncMod('CON',true)"/></td><td><input type="number" id="statCON_half" readonly class="stat-derived"/></td><td><input type="number" id="statCON_fifth" readonly class="stat-derived"/></td></tr>
+          <tr><td><span class="has-tip">DEX<span class="tip-box"><strong>Dexterity (DEX)</strong>Agility, speed, and coordination. Determines initiative order in combat. Sets your base Dodge skill (DEX ÷ 2). Readied firearms act at DEX+50 for initiative. Roll: 3D6 × 5.<em>Higher DEX = you act earlier. Reduced by age 40+.</em></span></span></td><td style="font-size:0.78rem;color:var(--muted);">Dexterity</td><td><input type="number" id="statDEX_raw" oninput="syncMod('DEX');updateDodgeBase()"/><div class="pb-stepper"><button onclick="pbAdj('DEX',-5)">−</button><button onclick="pbAdj('DEX',5)">+</button></div></td><td><input type="number" id="statDEX_mod" oninput="syncMod('DEX',true);updateDodgeBase()"/></td><td><input type="number" id="statDEX_half" readonly class="stat-derived"/></td><td><input type="number" id="statDEX_fifth" readonly class="stat-derived"/></td></tr>
+          <tr><td><span class="has-tip">APP<span class="tip-box"><strong>Appearance (APP)</strong>Physical attractiveness and personal charm. Used for first impressions and social situations where looks matter. Some professions use APP × 2 for occupation skill points. Roll: 3D6 × 5.<em>Not the same as Charm skill — APP is innate; Charm is learned.</em></span></span></td><td style="font-size:0.78rem;color:var(--muted);">Appearance</td><td><input type="number" id="statAPP_raw" oninput="syncMod('APP')"/><div class="pb-stepper"><button onclick="pbAdj('APP',-5)">−</button><button onclick="pbAdj('APP',5)">+</button></div></td><td><input type="number" id="statAPP_mod" oninput="syncMod('APP',true)"/></td><td><input type="number" id="statAPP_half" readonly class="stat-derived"/></td><td><input type="number" id="statAPP_fifth" readonly class="stat-derived"/></td></tr>
+          <tr><td><span class="has-tip">POW<span class="tip-box"><strong>Power (POW)</strong>Willpower, spirit, and mental fortitude. Equals your starting Sanity Points. Also determines your Magic Points (POW ÷ 5). Used to resist spells and Mythos influence. Roll: 3D6 × 5.<em>SAN = POW at chargen. MP regenerate at 1 per hour. POW can be permanently spent for magical effects.</em></span></span></td><td style="font-size:0.78rem;color:var(--muted);">Power</td><td><input type="number" id="statPOW_raw" oninput="syncMod('POW')"/><div class="pb-stepper"><button onclick="pbAdj('POW',-5)">−</button><button onclick="pbAdj('POW',5)">+</button></div></td><td><input type="number" id="statPOW_mod" oninput="syncMod('POW',true)"/></td><td><input type="number" id="statPOW_half" readonly class="stat-derived"/></td><td><input type="number" id="statPOW_fifth" readonly class="stat-derived"/></td></tr>
+          <tr><td><span class="has-tip">SIZ<span class="tip-box"><strong>Size (SIZ)</strong>Physical mass — height and weight combined. Affects Hit Points (with CON), Damage Bonus, Build, and Move Rate. Monsters use SIZ to grab or throw investigators. Roll: (2D6+6) × 5.<em>A SIZ of 65 represents an average adult. Cannot be reduced by age modifiers.</em></span></span></td><td style="font-size:0.78rem;color:var(--muted);">Size</td><td><input type="number" id="statSIZ_raw" oninput="syncMod('SIZ')"/><div class="pb-stepper"><button onclick="pbAdj('SIZ',-5)">−</button><button onclick="pbAdj('SIZ',5)">+</button></div></td><td><input type="number" id="statSIZ_mod" oninput="syncMod('SIZ',true)"/></td><td><input type="number" id="statSIZ_half" readonly class="stat-derived"/></td><td><input type="number" id="statSIZ_fifth" readonly class="stat-derived"/></td></tr>
+          <tr><td><span class="has-tip">INT<span class="tip-box"><strong>Intelligence (INT)</strong>Memory and reasoning ability. Grants INT × 2 personal interest skill points at chargen. Used for Idea rolls when players are stuck. Roll: (2D6+6) × 5.<em>INT does not decline with age. A high INT = more hobby skill points to distribute.</em></span></span></td><td style="font-size:0.78rem;color:var(--muted);">Intelligence</td><td><input type="number" id="statINT_raw" oninput="syncMod('INT')"/><div class="pb-stepper"><button onclick="pbAdj('INT',-5)">−</button><button onclick="pbAdj('INT',5)">+</button></div></td><td><input type="number" id="statINT_mod" oninput="syncMod('INT',true)"/></td><td><input type="number" id="statINT_half" readonly class="stat-derived"/></td><td><input type="number" id="statINT_fifth" readonly class="stat-derived"/></td></tr>
+          <tr><td><span class="has-tip">EDU<span class="tip-box"><strong>Education (EDU)</strong>Formal knowledge and accumulated learning. Most occupations use EDU × 2 or EDU × 4 to calculate occupation skill points. Used for Know rolls (general knowledge). Roll: (2D6+6) × 5. Max 99.<em>EDU can increase with age via improvement checks. Each check: roll D100 — if result exceeds current EDU, add 1D10.</em></span></span></td><td style="font-size:0.78rem;color:var(--muted);">Education</td><td><input type="number" id="statEDU_raw" oninput="syncMod('EDU')"/><div class="pb-stepper"><button onclick="pbAdj('EDU',-5)">−</button><button onclick="pbAdj('EDU',5)">+</button></div></td><td><input type="number" id="statEDU_mod" oninput="syncMod('EDU',true)"/></td><td><input type="number" id="statEDU_half" readonly class="stat-derived"/></td><td><input type="number" id="statEDU_fifth" readonly class="stat-derived"/></td></tr>
+        </tbody>
+      </table>
+
+      <div class="derived-grid">
+        <div class="field"><label><span class="has-tip">HP<span class="tip-box"><strong>Hit Points (HP)</strong>How much damage you can take before falling unconscious or dying. HP = floor((CON + SIZ) / 10). A Major Wound occurs if you take damage ≥ half your max HP in one hit.<em>At 0 HP make a CON roll or die. Recover 1 HP/day normally.</em></span></span></label><input type="number" id="derivedHP" readonly/></div>
+        <div class="field"><label><span class="has-tip">MP<span class="tip-box"><strong>Magic Points (MP)</strong>Fuel for spells. MP = floor(POW / 5). Spent on casting spells; if MP reaches 0, further costs come from HP. Regenerate at 1 per hour of rest.<em>A character reduced to 0 MP is unconscious until 1 MP is recovered.</em></span></span></label><input type="number" id="derivedMP" readonly/></div>
+        <div class="field"><label><span class="has-tip">SAN<span class="tip-box"><strong>Sanity (SAN)</strong>Mental stability. Starting SAN = POW. Decreases when witnessing Mythos horrors. At 0 SAN the investigator is permanently insane. Regain SAN through successful therapy and Mythos defeats.<em>Lose 5+ SAN in one session = temporary insanity. Lose 20% of current SAN in one session = indefinite insanity.</em></span></span></label><input type="number" id="derivedSAN" readonly/></div>
+        <div class="field"><label><span class="has-tip">Luck<span class="tip-box"><strong>Luck</strong>A separate 3D6×5 roll (not derived from any stat). Spend Luck points to modify dice rolls — each point spent shifts the die result by 1. Luck can be pushed, regained between sessions at Keeper's discretion.<em>Teens (15–19) roll Luck twice and keep the higher result.</em></span></span></label><input type="number" id="derivedLuck" readonly/></div>
+        <div class="field"><label><span class="has-tip">Damage Bonus<span class="tip-box"><strong>Damage Bonus (DB)</strong>Added to melee and thrown weapon damage. Based on STR + SIZ: ≤64: −2 | 65–84: −1 | 85–124: +0 | 125–164: +1D4 | 165+: +1D6.<em>Only half the Damage Bonus applies to thrown weapons and some small melee weapons.</em></span></span></label><input type="text" id="derivedDB" readonly/></div>
+        <div class="field"><label><span class="has-tip">Build<span class="tip-box"><strong>Build</strong>Scale of combined size and strength used in combat maneuvers. −2 to +2 range for humans. If your Build is lower than your opponent's, you take penalty dice on Fighting Maneuvers per point of difference.<em>Build difference of 3+ makes fighting maneuvers against that opponent impossible.</em></span></span></label><input type="number" id="derivedBuild" readonly/></div>
+        <div class="field"><label><span class="has-tip">Move Rate<span class="tip-box"><strong>Move Rate (MOV)</strong>Yards moved per round (up to 5× MOV per round). Base 8. MOV 9 if both DEX and STR exceed SIZ. MOV 7 if both DEX and STR are less than SIZ. Age penalties apply at 40+: −1 per decade, −3 at 80+.<em>In chases, MOV determines how many location tokens you move per round.</em></span></span></label><input type="number" id="derivedMove" readonly/></div>
+      </div>
+
+      <div id="occPtsBar" class="occ-pts-bar"></div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       SKILLS
+  ═══════════════════════════════════════════════ -->
+  <div class="panel" id="panelSkills">
+    <div class="panel-header" onclick="togglePanel('panelSkills')">
+      <h2>④ Skills</h2>
+      <span class="panel-toggle">▾</span>
+    </div>
+    <div class="panel-body">
+      <p style="font-size:0.78rem;color:var(--muted);margin-bottom:10px;">
+        <span style="display:inline-block;width:12px;height:12px;background:var(--occ-bg);border-left:3px solid var(--occ-border);vertical-align:middle;margin-right:4px;"></span>
+        Highlighted skills are occupation skills for your chosen profession.
+        Occ = occupation points · PI = personal interest points
+      </p>
+      <div id="skillsContainer"></div>
+
+      <!-- Custom skills -->
+      <div style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--border);">
+        <div style="font-family:var(--font-ui);font-size:0.75rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--accent3);margin-bottom:8px;">Custom Skills</div>
+        <div class="row" style="margin-bottom:8px;">
+          <div class="field" style="flex:2;"><label>Skill Name</label><input type="text" id="customSkillName" placeholder="e.g. Lockpicking"/></div>
+          <div class="field" style="width:70px;flex:0 0 70px;"><label>Base %</label><input type="number" id="customSkillBase" value="1"/></div>
+          <button onclick="addCustomSkill()" style="flex:0 0 auto;align-self:flex-end;">+ Add</button>
+        </div>
+        <div id="customSkillsContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       WEAPONS & INVENTORY (tabbed, catalog-driven)
+  ═══════════════════════════════════════════════ -->
+  <div class="panel" id="panelInventory">
+    <div class="panel-header" onclick="togglePanel('panelInventory')">
+      <h2>⑤ Weapons &amp; Inventory</h2>
+      <span class="panel-toggle">▾</span>
+    </div>
+    <div class="panel-body">
+
+      <div class="inv-tabs">
+        <button class="inv-tab active" onclick="switchInvTab('weapons',this)">⚔️ Weapons</button>
+        <button class="inv-tab" onclick="switchInvTab('items',this)">🎒 Inventory</button>
+        <button class="inv-tab" onclick="switchInvTab('magic',this)">✦ Mystical Powers</button>
+      </div>
+
+      <!-- WEAPONS TAB -->
+      <div id="invTab-weapons" class="inv-tab-body">
+        <div class="catalog-bar">
+          <label>Add from catalog:</label>
+          <select id="weaponCatalogCategory" onchange="populateWeaponCatalogItems()">
+            <option value="">— Category —</option>
+            <option value="melee">Hand-to-Hand / Melee</option>
+            <option value="handgun">Handguns</option>
+            <option value="rifle">Rifles</option>
+            <option value="shotgun">Shotguns</option>
+            <option value="smg">Submachine Guns</option>
+            <option value="mg">Machine Guns</option>
+          </select>
+          <select id="weaponCatalogItem" style="flex:2;min-width:160px;">
+            <option value="">— Select weapon —</option>
+          </select>
+          <button onclick="addWeaponFromCatalog()" class="primary">+ Add</button>
+          <button onclick="addWeaponRow()">+ Custom</button>
+        </div>
+        <div class="weapon-header-row" style="margin-top:10px;">
+          <span>Name</span><span>Skill</span><span>Damage</span><span>Range</span><span>Uses/Rnd</span><span>Ammo/Mag</span><span>Mal#</span><span>Cost</span><span></span>
+        </div>
+        <div id="weaponsList"></div>
+      </div>
+
+      <!-- ITEMS TAB -->
+      <div id="invTab-items" class="inv-tab-body" style="display:none;">
+        <div class="catalog-bar">
+          <label>Add from catalog:</label>
+          <select id="itemCatalogCategory" onchange="populateItemCatalogItems()">
+            <option value="">— Category —</option>
+            <option value="medical">Medical Equipment</option>
+            <option value="outdoor">Outdoor &amp; Travel Gear</option>
+            <option value="tools">Tools</option>
+            <option value="investigator">Investigator Tools</option>
+            <option value="clothing_m">Men's Clothing</option>
+            <option value="clothing_w">Women's Clothing</option>
+            <option value="transport">Transport</option>
+            <option value="ammo">Firearm Ammunition</option>
+          </select>
+          <select id="itemCatalogItem" style="flex:2;min-width:160px;">
+            <option value="">— Select item —</option>
+          </select>
+          <button onclick="addItemFromCatalog()" class="primary">+ Add</button>
+          <button onclick="addItemRow()">+ Custom</button>
+        </div>
+        <div class="item-header-row" style="margin-top:10px;">
+          <span>Name</span><span>Qty</span><span>Unit Cost</span><span>Notes</span><span></span>
+        </div>
+        <div id="itemsList"></div>
+      </div>
+
+      <!-- MAGIC TAB -->
+      <div id="invTab-magic" class="inv-tab-body" style="display:none;">
+
+        <!-- Lore note -->
+        <div class="magic-lore-note">
+          <span class="magic-lore-icon">📜</span>
+          <span>Spells are discovered through play — found in Mythos tomes, taught by cultists, or wrested from forbidden rituals. Each casting costs <strong>Magic Points</strong> and often <strong>Sanity</strong>. The first time a spell is cast a <strong>Hard POW roll</strong> is required. After a successful first cast, no roll is needed thereafter.</span>
+        </div>
+
+        <!-- Catalog picker -->
+        <div class="catalog-bar" style="margin-top:10px;">
+          <label>Add from grimoire:</label>
+          <select id="spellCatalogCategory" onchange="populateSpellCatalogItems()">
+            <option value="">— Category —</option>
+            <option value="contact">Contact / Summon / Bind</option>
+            <option value="combat">Combat &amp; Harm</option>
+            <option value="protection">Protection &amp; Warding</option>
+            <option value="knowledge">Divination &amp; Knowledge</option>
+            <option value="transformation">Transformation</option>
+            <option value="mind">Mind &amp; Soul</option>
+            <option value="creation">Creation &amp; Enchantment</option>
+          </select>
+          <select id="spellCatalogItem" style="flex:2;min-width:180px;">
+            <option value="">— Select spell —</option>
+          </select>
+          <button onclick="addSpellFromCatalog()" class="primary">+ Add</button>
+          <button onclick="addSpellRow()">+ Custom</button>
+        </div>
+
+        <!-- Column headers -->
+        <div class="spell-header-row" style="margin-top:10px;">
+          <span>Spell Name</span>
+          <span>MP Cost</span>
+          <span>SAN Cost</span>
+          <span>Cast Time</span>
+          <span title="First-cast Hard POW roll completed">1st Cast ✓</span>
+          <span>Notes / Source</span>
+          <span></span>
+        </div>
+        <div id="spellsList"></div>
+
+      </div>
+  <div class="panel" id="panelSave">
+    <div class="panel-header" onclick="togglePanel('panelSave')">
+      <h2>⑦ Save / Load</h2>
+      <span class="panel-toggle">▾</span>
+    </div>
+    <div class="panel-body">
+      <div class="action-bar">
+        <button class="primary" onclick="saveJSON(event)">💾 Save Character</button>
+        <button onclick="document.getElementById('fileImport').click()">📂 Load Character</button>
+      </div>
+      <input type="file" id="fileImport" accept="application/json" style="display:none;" onchange="loadJSON(event)"/>
+      <p style="margin-top:10px;font-size:0.78rem;color:var(--muted);">Save downloads a <code>.json</code> file. Load opens any previously saved file. Compatible with the Discord bot.</p>
+    </div>
+  </div>
+
+</div><!-- /main-wrap -->
+
+<!-- ══════════════════════════════════════════════════════════
+     JAVASCRIPT — ALL LOGIC INLINE
+══════════════════════════════════════════════════════════ -->
+<script>
+'use strict';
+
+// ============================================================
+// DATA
+// ============================================================
+const PROFESSIONS = {
+  "Antiquarian":  { occSkills: ["Appraise","History","Library Use","Language (Other)","Spot Hidden","Charm","Credit Rating"], credit: "30–70", skillPts: "EDU × 4" },
+  "Detective":    { occSkills: ["Law","Library Use","Psychology","Spot Hidden","Stealth","Firearms (Handgun)","Intimidate","Credit Rating"], credit: "20–50", skillPts: "EDU × 2 + (DEX × 2 or STR × 2)" },
+  "Doctor":       { occSkills: ["First Aid","Medicine","Biology","Psychology","Science (Pharmacy)","Credit Rating"], credit: "30–80", skillPts: "EDU × 4" },
+  "Journalist":   { occSkills: ["Fast Talk","Persuade","Psychology","History","Library Use","Photography","Credit Rating"], credit: "10–40", skillPts: "EDU × 4" },
+  "Professor":    { occSkills: ["Library Use","Language (Other)","History","Occult","Psychology","Credit Rating"], credit: "20–70", skillPts: "EDU × 4" },
+  "Soldier":      { occSkills: ["Firearms (Rifle/Shotgun)","Fighting (Brawl)","First Aid","Stealth","Survival","Navigate","Credit Rating"], credit: "10–40", skillPts: "EDU × 2 + (DEX × 2 or STR × 2)" },
+  "Dilettante":   { occSkills: ["Art/Craft","Firearms (Handgun)","Language (Other)","Ride","Credit Rating"], credit: "50–99", skillPts: "EDU × 2 + APP × 2" },
+  "Criminal":     { occSkills: ["Fighting (Brawl)","Firearms (Handgun)","Fast Talk","Locksmith","Stealth","Intimidate","Credit Rating"], credit: "5–65", skillPts: "EDU × 2 + (DEX × 2 or STR × 2)" },
+  "Entertainer":  { occSkills: ["Art/Craft","Charm","Disguise","Fast Talk","Psychology","Credit Rating"], credit: "9–70", skillPts: "EDU × 2 + APP × 2" },
+  "Explorer":     { occSkills: ["Climb","First Aid","History","Navigate","Occult","Spot Hidden","Survival","Credit Rating"], credit: "55–80", skillPts: "EDU × 2 + (APP × 2 or DEX × 2 or STR × 2)" },
+  "Nurse":        { occSkills: ["First Aid","Medicine","Psychology","Spot Hidden","Credit Rating"], credit: "9–30", skillPts: "EDU × 4" },
+  "Occultist":    { occSkills: ["History","Library Use","Occult","Psychology","Language (Other)","Spot Hidden","Credit Rating"], credit: "9–65", skillPts: "EDU × 4" },
+  "Pilot":        { occSkills: ["Electrical Repair","Mechanical Repair","Navigate","Pilot","Science (Astronomy)","Spot Hidden","Credit Rating"], credit: "20–70", skillPts: "EDU × 2 + DEX × 2" },
+  "Police Officer":{ occSkills: ["Fighting (Brawl)","Firearms (Handgun)","First Aid","Intimidate","Law","Psychology","Spot Hidden","Credit Rating"], credit: "9–30", skillPts: "EDU × 2 + (DEX × 2 or STR × 2)" },
+  "Priest/Minister":{ occSkills: ["Accounting","History","Library Use","Persuade","Psychology","Credit Rating"], credit: "9–60", skillPts: "EDU × 4" },
+  "Private Investigator":{ occSkills: ["Art/Craft (Photography)","Disguise","Law","Library Use","Psychology","Spot Hidden","Credit Rating"], credit: "9–30", skillPts: "EDU × 2 + (DEX × 2 or STR × 2)" }
+};
+
+const SKILL_CATEGORIES = {
+  "Combat": [
+    { name: "Fighting (Brawl)", base: 25 },
+    { name: "Fighting (Knife)",  base: 25, specOf: "Fighting" },
+    { name: "Fighting (Sword)",  base: 20, specOf: "Fighting" },
+    { name: "Firearms (Handgun)",    base: 20 },
+    { name: "Firearms (Rifle/Shotgun)", base: 25 },
+    { name: "Firearms (SMG)",        base: 15 },
+    { name: "Dodge",             base: 0, dynamic: true },
+    { name: "Throw",             base: 20 }
+  ],
+  "Social": [
+    { name: "Charm",         base: 15 },
+    { name: "Fast Talk",     base: 5  },
+    { name: "Intimidate",    base: 15 },
+    { name: "Persuade",      base: 10 },
+    { name: "Psychology",    base: 10 },
+    { name: "Credit Rating", base: 0  }
+  ],
+  "Physical": [
+    { name: "Climb",         base: 20 },
+    { name: "Dive",          base: 25 },
+    { name: "Drive Auto",    base: 20 },
+    { name: "Jump",          base: 20 },
+    { name: "Ride",          base: 5  },
+    { name: "Stealth",       base: 20 },
+    { name: "Swim",          base: 20 }
+  ],
+  "Knowledge": [
+    { name: "Accounting",       base: 5  },
+    { name: "Appraise",         base: 5  },
+    { name: "Art/Craft",        base: 5  },
+    { name: "Disguise",         base: 5  },
+    { name: "First Aid",        base: 30 },
+    { name: "History",          base: 5  },
+    { name: "Language (Other)", base: 1  },
+    { name: "Law",              base: 5  },
+    { name: "Library Use",      base: 20 },
+    { name: "Locksmith",        base: 1  },
+    { name: "Medicine",         base: 1  },
+    { name: "Navigate",         base: 10 },
+    { name: "Occult",           base: 5  },
+    { name: "Photography",      base: 5  },
+    { name: "Science (Pharmacy)", base: 1 },
+    { name: "Science (Astronomy)", base: 1 },
+    { name: "Spot Hidden",      base: 25 },
+    { name: "Survival",         base: 10 },
+    { name: "Track",            base: 10 },
+    { name: "Biology",          base: 1  },
+    { name: "Electrical Repair",base: 10 },
+    { name: "Mechanical Repair",base: 10 },
+    { name: "Pilot",            base: 1  }
+  ]
+};
+
+const REGIONS = {
+  north_america: "North American",
+  latin_america: "Latin American",
+  europe:        "European",
+  africa:        "African",
+  asia:          "Asian"
+};
+
+const NAME_DATA = {
+  north_america: {
+    male:     ["James","Michael","Robert","David","John","William","Charles","Thomas","Henry","Arthur"],
+    female:   ["Mary","Patricia","Jennifer","Linda","Elizabeth","Dorothy","Helen","Margaret","Ruth","Catherine"],
+    nonbinary:["Alex","Taylor","Jordan","Casey","Morgan","Robin","Avery","Quinn","River","Sage"],
+    surnames: ["Smith","Johnson","Brown","Davis","Miller","Wilson","Moore","Anderson","Thompson","Harris"]
+  },
+  latin_america: {
+    male:     ["Carlos","José","Luis","Juan","Miguel","Antonio","Francisco","Manuel","Ricardo","Roberto"],
+    female:   ["Maria","Sofia","Lucia","Camila","Isabella","Elena","Rosa","Carmen","Gabriela","Ana"],
+    nonbinary:["Alex","Cruz","Rio","Sol","Paz","Remi","Sage","Nico","Luca","Vale"],
+    surnames: ["Garcia","Martinez","Rodriguez","Lopez","Hernandez","Gonzalez","Perez","Sanchez","Ramirez","Torres"]
+  },
+  europe: {
+    male:     ["Thomas","Liam","Arthur","Hugo","Oscar","Wilhelm","Henri","Georg","Aleksei","Dmitri"],
+    female:   ["Emma","Sofia","Alice","Clara","Anna","Elise","Ingrid","Hilde","Vera","Natasha"],
+    nonbinary:["Robin","Noel","Sasha","Avery","Eden","Ash","Kit","Remy","Luca","Nico"],
+    surnames: ["Dupont","Schmidt","Novak","Andersen","Murphy","Fischer","Kowalski","Petrov","Hansen","Laurent"]
+  },
+  africa: {
+    male:     ["Kwame","Ade","Jabari","Kofi","Amari","Chidi","Emeka","Seun","Oluwaseun","Kojo"],
+    female:   ["Amina","Zuri","Imani","Nia","Makena","Fatima","Adaeze","Ngozi","Aisha","Sade"],
+    nonbinary:["Tari","Sefu","Lulu","Kato","Asa","Jomo","Zola","Ayo","Nala","Dami"],
+    surnames: ["Okoro","Diallo","Mensah","Kamau","Abebe","Okafor","Nkosi","Traore","Kimani","Asante"]
+  },
+  asia: {
+    male:     ["Hiroshi","Wei","Arun","Min-Jun","Sanjay","Kenji","Li","Ravi","Park","Takeshi"],
+    female:   ["Yuki","Mei","Asha","Hana","Sakura","Priya","Ji-Young","Ayaka","Lan","Sunita"],
+    nonbinary:["Ren","Kai","Aki","Bo","Lin","Haru","Rui","Yue","Jin","Sora"],
+    surnames: ["Tanaka","Chen","Singh","Kim","Nguyen","Yamamoto","Wang","Patel","Park","Nakamura"]
+  }
+};
+
+// ============================================================
+// STATE
+// ============================================================
+const skillState = {};        // { skillName: { base, occ, pi, totalEl } }
+const customSkillState = {};  // same shape
+
+// ============================================================
+// UTILITY
+// ============================================================
+function $(id){ return document.getElementById(id); }
+function pick(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
+function d(sides){ return Math.floor(Math.random() * sides) + 1; }
+function roll3d6(){ return d(6)+d(6)+d(6); }
+function roll2d6p6(){ return d(6)+d(6)+6; }
+function roll3d6p3(){ return d(6)+d(6)+d(6)+3; }
+
+function rollStat(type, avg){
+  const fn = { "3d6x5": roll3d6, "2d6p6x5": roll2d6p6, "3d6p3x5": roll3d6p3 }[type];
+  if(avg){
+    return Math.floor((fn()+fn()+fn())/3)*5;
+  }
+  return fn()*5;
+}
+
+// ============================================================
+// THEME & DARK MODE
+// ============================================================
+const THEMES = ["theme-gothic","theme-parchment","theme-clean","theme-typewriter","theme-green","theme-steampunk"];
+
+$("themeSelect").addEventListener("change", function(){
+  THEMES.forEach(t => document.body.classList.remove(t));
+  document.body.classList.add(this.value);
+  localStorage.setItem("coc_theme", this.value);
+});
+
+function toggleDarkMode(){
+  const isDark = document.body.classList.toggle("dark-mode");
+  localStorage.setItem("coc_dark", isDark ? "1" : "0");
+  $("darkModeLabel").textContent = isDark ? "Dark" : "Light";
+}
+
+function applyDarkMode(dark){
+  if(dark){
+    document.body.classList.add("dark-mode");
+    $("darkModeLabel").textContent = "Dark";
+  } else {
+    document.body.classList.remove("dark-mode");
+    $("darkModeLabel").textContent = "Light";
+  }
+}
+
+// ============================================================
+// PANEL TOGGLE
+// ============================================================
+function togglePanel(id){
+  const p = $(id);
+  p.classList.toggle("collapsed");
+}
+
+// ============================================================
+// CHARACTER INFO
+// ============================================================
+function generateName(){
+  const region = $("charRegion").value;
+  const gender = $("charGender").value;
+  if(!region){ alert("Please select a region first."); return; }
+  const pool = NAME_DATA[region];
+  if(!pool){ return; }
+  const first = pick(pool[gender] || pool.nonbinary);
+  const last  = pick(pool.surnames);
+  $("charName").value = `${first} ${last}`;
+}
+
+function onProfessionChange(){
+  const prof = $("charProfession").value;
+  const p = prof && PROFESSIONS[prof];
+  $("creditRatingRange").value = p ? p.credit : "";
+  highlightOccSkills();
+
+  const bar = $("occPtsBar");
+  if(p && p.skillPts){
+    bar.innerHTML = `📚 <strong>Occupation Skill Points:</strong> ${p.skillPts} &nbsp;·&nbsp; <strong>Personal Interest Points:</strong> INT × 2 &nbsp;·&nbsp; Distribute these among your highlighted occupation skills and any personal interest skills.`;
+    bar.classList.add("visible");
+  } else {
+    bar.classList.remove("visible");
+  }
+}
+
+function onAgeChange(){
+  const age = parseInt($("charAge").value) || 0;
+  $("ageChoiceGrid").style.display = (age >= 15 && age <= 19) ? "grid" : "none";
+}
+
+// ============================================================
+// PORTRAIT
+// ============================================================
+function applyPortraitUrl(){
+  const url = $("portraitUrl").value.trim();
+  if(url) $("portraitPreview").src = url;
+}
+
+function onPortraitFile(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => { $("portraitPreview").src = ev.target.result; };
+  reader.readAsDataURL(file);
+}
+
+// ============================================================
+// STATS
+// ============================================================
+function syncMod(stat, fromMod=false){
+  const raw = parseInt($(`stat${stat}_raw`).value);
+  if(!fromMod && !isNaN(raw)) $(`stat${stat}_mod`).value = raw;
+  // Compute half and fifth from modified value (or raw if mod blank)
+  const mod = parseInt($(`stat${stat}_mod`).value) || parseInt($(`stat${stat}_raw`).value) || 0;
+  $(`stat${stat}_half`).value  = Math.floor(mod / 2);
+  $(`stat${stat}_fifth`).value = Math.floor(mod / 5);
+}
+
+function rollAllStats(){
+  const avg = $("statMode").value === "avg";
+  const vals = {
+    STR: rollStat("3d6x5",  avg),
+    CON: rollStat("3d6x5",  avg),
+    DEX: rollStat("3d6x5",  avg),
+    APP: rollStat("3d6x5",  avg),
+    POW: rollStat("3d6x5",  avg),
+    SIZ: rollStat("2d6p6x5",avg),
+    INT: rollStat("2d6p6x5",avg),
+    EDU: rollStat("2d6p6x5",avg)   // FIX: EDU is (2d6+6)×5 per RAW, same as SIZ/INT
+  };
+  for(const [s,v] of Object.entries(vals)){
+    $(`stat${s}_raw`).value = v;
+    $(`stat${s}_mod`).value = v;
+    syncMod(s, true); // populate half/fifth
+  }
+  updateDodgeBase();
+  calcDerived();
+  // Roll Luck separately (not derived from POW at chargen — it's its own 3d6×5 roll)
+  $("derivedLuck").value = roll3d6() * 5;
+}
+
+// EDU improvement check (RAW): roll d100, if > current EDU add 1d10
+function eduImprovementCheck(currentEDU){
+  const roll = Math.floor(Math.random() * 100) + 1;
+  if(roll > currentEDU){
+    const gain = Math.floor(Math.random() * 10) + 1;
+    return Math.min(99, currentEDU + gain);
+  }
+  return currentEDU;
+}
+
+function applyAgeModifiers(){
+  const age = parseInt($("charAge").value) || 0;
+  if(!age){ alert("Please enter an age first."); return; }
+
+  const stats = {};
+  ["STR","CON","DEX","APP","POW","SIZ","INT","EDU"].forEach(s => {
+    stats[s] = parseInt($(`stat${s}_raw`).value) || 0;
+  });
+
+  let log = [];
+
+  // ── Ages 15–19 ──────────────────────────────────────────────
+  // Deduct 5 points split between STR & SIZ (player picks which),
+  // no EDU penalty, roll Luck TWICE take higher.
+  if(age >= 15 && age <= 19){
+    const penStat = $("agePenalty").value; // STR or SIZ
+    stats[penStat] -= 5;
+    log.push(`−5 ${penStat} (teen penalty)`);
+
+    // Teen Luck: roll twice, keep higher
+    const luck1 = roll3d6() * 5;
+    const luck2 = roll3d6() * 5;
+    const bestLuck = Math.max(luck1, luck2);
+    $("derivedLuck").value = bestLuck;
+    log.push(`Luck rolled twice: ${luck1} and ${luck2} → kept ${bestLuck}`);
+  }
+
+  // ── Ages 20–39 ──────────────────────────────────────────────
+  // 1× EDU improvement check, no physical penalties
+  else if(age >= 20 && age <= 39){
+    const before = stats.EDU;
+    stats.EDU = eduImprovementCheck(stats.EDU);
+    if(stats.EDU > before) log.push(`EDU improvement: ${before} → ${stats.EDU} (+${stats.EDU-before})`);
+    else log.push(`EDU improvement check failed (rolled ≤ ${before})`);
+  }
+
+  // ── Ages 40–49 ──────────────────────────────────────────────
+  // −5 STR, CON, DEX, APP · 2× EDU improvement checks
+  else if(age >= 40 && age <= 49){
+    stats.STR-=5; stats.CON-=5; stats.DEX-=5; stats.APP-=5;
+    log.push("−5 STR, CON, DEX, APP");
+    const before = stats.EDU;
+    stats.EDU = eduImprovementCheck(stats.EDU);
+    stats.EDU = eduImprovementCheck(stats.EDU);
+    if(stats.EDU > before) log.push(`EDU improved: ${before} → ${stats.EDU}`);
+    else log.push("EDU improvement checks failed");
+  }
+
+  // ── Ages 50–59 ──────────────────────────────────────────────
+  // −10 STR, CON, DEX, APP · 3× EDU improvement checks
+  else if(age >= 50 && age <= 59){
+    stats.STR-=10; stats.CON-=10; stats.DEX-=10; stats.APP-=10;
+    log.push("−10 STR, CON, DEX, APP");
+    const before = stats.EDU;
+    for(let i=0;i<3;i++) stats.EDU = eduImprovementCheck(stats.EDU);
+    if(stats.EDU > before) log.push(`EDU improved: ${before} → ${stats.EDU}`);
+    else log.push("EDU improvement checks failed");
+  }
+
+  // ── Ages 60–69 ──────────────────────────────────────────────
+  // −20 STR, CON, DEX · −15 APP · 4× EDU improvement checks
+  else if(age >= 60 && age <= 69){
+    stats.STR-=20; stats.CON-=20; stats.DEX-=20; stats.APP-=15;
+    log.push("−20 STR, CON, DEX  /  −15 APP");
+    const before = stats.EDU;
+    for(let i=0;i<4;i++) stats.EDU = eduImprovementCheck(stats.EDU);
+    if(stats.EDU > before) log.push(`EDU improved: ${before} → ${stats.EDU}`);
+    else log.push("EDU improvement checks failed");
+  }
+
+  // ── Ages 70–79 ──────────────────────────────────────────────
+  // −40 STR, CON, DEX · −20 APP · 4× EDU improvement checks
+  else if(age >= 70 && age <= 79){
+    stats.STR-=40; stats.CON-=40; stats.DEX-=40; stats.APP-=20;
+    log.push("−40 STR, CON, DEX  /  −20 APP");
+    const before = stats.EDU;
+    for(let i=0;i<4;i++) stats.EDU = eduImprovementCheck(stats.EDU);
+    if(stats.EDU > before) log.push(`EDU improved: ${before} → ${stats.EDU}`);
+    else log.push("EDU improvement checks failed");
+  }
+
+  // ── Ages 80+ ────────────────────────────────────────────────
+  // −80 STR, CON, DEX · −25 APP · 4× EDU improvement checks
+  else if(age >= 80){
+    stats.STR-=80; stats.CON-=80; stats.DEX-=80; stats.APP-=25;
+    log.push("−80 STR, CON, DEX  /  −25 APP");
+    const before = stats.EDU;
+    for(let i=0;i<4;i++) stats.EDU = eduImprovementCheck(stats.EDU);
+    if(stats.EDU > before) log.push(`EDU improved: ${before} → ${stats.EDU}`);
+    else log.push("EDU improvement checks failed");
+  }
+
+  // Write modified stats (minimum 1)
+  for(const [s,v] of Object.entries(stats)){
+    $(`stat${s}_mod`).value = Math.max(1, v);
+  }
+  updateDodgeBase();
+  calcDerived();
+
+  // Show what happened
+  if(log.length) alert("Age Modifiers Applied (RAW):\n\n• " + log.join("\n• "));
+}
+
+function updateDodgeBase(){
+  const dex = parseInt($("statDEX_mod").value) || parseInt($("statDEX_raw").value) || 0;
+  const dodge = Math.floor(dex / 2);
+  if(skillState["Dodge"]){
+    skillState["Dodge"].base = dodge;
+    const row = document.querySelector('.skill-row[data-skill="Dodge"]');
+    if(row){
+      const baseIn = row.querySelector('.skill-base');
+      if(baseIn) baseIn.value = dodge;
+    }
+    recalcSkill("Dodge");
+  }
+}
+
+function calcDerived(){
+  const g = s => parseInt($(`stat${s}_mod`).value) || parseInt($(`stat${s}_raw`).value) || 0;
+  const STR=g("STR"), CON=g("CON"), DEX=g("DEX"), SIZ=g("SIZ"), POW=g("POW");
+
+  $("derivedHP").value   = Math.floor((CON + SIZ) / 10);
+  $("derivedMP").value   = Math.floor(POW / 5);
+  $("derivedSAN").value  = POW;
+  // NOTE: Luck is NOT recalculated here — it is rolled once at chargen (in rollAllStats)
+  // and is a separate 3d6×5 roll, not derived from any stat.
+
+  const sum = STR + SIZ;
+  let db="0", build=0;
+  if(sum<=64)       { db="-2";    build=-2; }
+  else if(sum<=84)  { db="-1";    build=-1; }
+  else if(sum<=124) { db="0";     build=0;  }
+  else if(sum<=164) { db="+1d4";  build=1;  }
+  else              { db="+1d6";  build=2;  }
+  $("derivedDB").value    = db;
+  $("derivedBuild").value = build;
+
+  // Move Rate: base 8. Faster if DEX & STR both > SIZ. Slower if both < SIZ.
+  let move = 8;
+  if(DEX < SIZ && STR < SIZ) move = 7;
+  else if(DEX > SIZ && STR > SIZ) move = 9;
+
+  // RAW age penalty to Move Rate (Keeper Rulebook p.45):
+  // 40–49: −1, 50–59: −2, 60–69: −3, 70–79: −4, 80+: −5
+  const age = parseInt($("charAge")?.value) || 0;
+  if(age >= 80)      move -= 5;
+  else if(age >= 70) move -= 4;
+  else if(age >= 60) move -= 3;
+  else if(age >= 50) move -= 2;
+  else if(age >= 40) move -= 1;
+  move = Math.max(1, move); // never below 1
+
+  $("derivedMove").value = move;
+
+  updateDodgeBase();
+}
+
+// ============================================================
+// SKILL TOOLTIPS — RAW 7e descriptions
+// ============================================================
+const SKILL_TIPS = {
+  // ── COMBAT ──────────────────────────────────────────────────
+  "Fighting (Brawl)":        { desc:"Unarmed combat — punches, kicks, headbutts, grappling. Covers improvised weapons too. On an Extreme success, deal maximum damage plus a bonus damage roll.", roll:"Base 25%" },
+  "Fighting (Knife)":        { desc:"Combat with knives, daggers, and similar short bladed weapons. Impaling weapon — on an Extreme success deal maximum damage plus an extra damage roll.", roll:"Base 25%" },
+  "Fighting (Sword)":        { desc:"Combat with swords, rapiers, and sabers. Impaling weapon — Extreme success: max damage plus an extra roll. Can parry attacks.", roll:"Base 20%" },
+  "Fighting (Axe)":          { desc:"Combat with axes, hatchets, and similar chopping weapons. Non-impaling — Extreme success deals maximum damage only.", roll:"Base 15%" },
+  "Fighting (Flail)":        { desc:"Combat with flails, nunchaku, and chain weapons. Attacks are harder to Dodge than other melee weapons by one level of difficulty.", roll:"Base 10%" },
+  "Fighting (Spear)":        { desc:"Combat with spears, lances, and polearms. Impaling weapon. Can be used to keep an opponent at distance (bonus die to attack if opponent lacks reach).", roll:"Base 20%" },
+  "Fighting (Garrote)":      { desc:"Strangulation. Requires surprise or a successful grapple first. Deals 1D6+DB per round once established — victim must win a STR vs. STR contest to escape.", roll:"Base 10%" },
+  "Fighting (Whip)":         { desc:"Combat with a whip or bullwhip. Effective up to 10 feet. Can entangle a limb on a Hard success; victim needs a Hard STR roll to break free.", roll:"Base 5%" },
+  "Firearms (Handgun)":      { desc:"Pistols and revolvers of all calibers. Fire up to 3 shots per round (2nd and 3rd with penalty dice). Cannot be Dodged — only Dive for Cover. Readied guns act at DEX+50 in initiative.", roll:"Base 20%" },
+  "Firearms (Rifle/Shotgun)":{ desc:"Bolt-action rifles, lever-action, and shotguns. Rifles impale; shotguns do not. Shots beyond normal range need Hard or Extreme success. Point blank (within DEX÷5 yards): bonus die.", roll:"Base 25%" },
+  "Firearms (SMG)":          { desc:"Submachine guns. Can fire single shots or full auto. Full auto: expend Firearms÷10 bullets per attack, adds bonus die.", roll:"Base 15%" },
+  "Firearms (MG)":           { desc:"Machine guns and heavy automatic weapons. Usually requires a bipod or mount. Full auto rules apply; devastating at close range.", roll:"Base 10%" },
+  "Firearms (Bow)":          { desc:"Bows and crossbows. Impaling weapons. Crossbows reload slowly (1 shot per 2 rounds); bows need a free hand. Silent — no loud report.", roll:"Base 15%" },
+  "Dodge":                   { desc:"Instinctively evade blows and thrown missiles. Cannot Dodge bullets — only Dive for Cover. May Dodge any number of attacks per round; each after the first adds a penalty die.", roll:"Base = DEX ÷ 2" },
+  "Throw":                   { desc:"Accurately hurl objects — weapons, grenades, rocks. Effective range = STR÷5 yards; maximum = STR÷2 yards. Extreme success: max damage. Fumble may hit an ally.", roll:"Base 20%" },
+
+  // ── SOCIAL ──────────────────────────────────────────────────
+  "Charm":                   { desc:"Use personal appeal, flattery, or seduction to influence someone. Works best in non-threatening social situations. Opposed by Psychology when the target is on guard.", roll:"Base 15%" },
+  "Fast Talk":               { desc:"Quickly bamboozle or distract someone in the moment. The effect is short-lived — the target may see through it later. Works on impulse, not sustained persuasion.", roll:"Base 5%" },
+  "Intimidate":              { desc:"Use threats, physical size, or implied violence to coerce compliance. Target must believe you can follow through. Opposed by POW or Psychology.", roll:"Base 15%" },
+  "Persuade":                { desc:"Change someone's mind through reasoned argument over time. More lasting than Fast Talk. Used to negotiate, convince authorities, or sway a crowd. Opposed by Psychology.", roll:"Base 10%" },
+  "Psychology":              { desc:"Read motivations, detect lies, and understand emotional states. Used to see through Fast Talk or Charm. Contested vs. the social skill being used against you.", roll:"Base 10%" },
+  "Credit Rating":           { desc:"Reflects wealth and social standing. Used to obtain loans, access exclusive venues, or make a good first impression financially. Range is set by occupation.", roll:"Range varies by occupation" },
+
+  // ── PHYSICAL ────────────────────────────────────────────────
+  "Climb":                   { desc:"Scale walls, trees, ropes, and rough surfaces. A wide failure margin may mean a fall. Penalty die without climbing gear; bonus die with proper equipment and preparation.", roll:"Base 20%" },
+  "Dive":                    { desc:"Hurl yourself out of harm's way — used to avoid gunfire, explosions, and area attacks. A successful Dive means you go prone but avoid the attack entirely.", roll:"Base 25%" },
+  "Drive Auto":              { desc:"Operate motor vehicles under dangerous conditions. Routine driving needs no roll — only chases, crashes, poor roads, or unfamiliar vehicles require it.", roll:"Base 20%" },
+  "Jump":                    { desc:"Leap across gaps, over fences, or down safely. Horizontal jump = STR÷5 yards standing; double with a running start. Failure may mean a fall or a rough landing.", roll:"Base 20%" },
+  "Ride":                    { desc:"Control horses and other mounts in difficult situations. Routine riding never needs a roll — only combat, a panicked horse, or a chase does.", roll:"Base 5%" },
+  "Stealth":                 { desc:"Move silently and remain hidden from view. Opposed by Spot Hidden or Listen. A bonus die applies in darkness or dense cover; penalty die in bright open spaces.", roll:"Base 20%" },
+  "Swim":                    { desc:"Move through water and stay afloat. A failed roll in rough or dangerous water means the character begins drowning. Combat in water imposes penalty dice.", roll:"Base 20%" },
+
+  // ── KNOWLEDGE ───────────────────────────────────────────────
+  "Accounting":              { desc:"Understand financial records, business affairs, and budgets. Can detect fraud, embezzlement, or hidden assets in accounts. Useful for investigating wealthy patrons.", roll:"Base 5%" },
+  "Appraise":                { desc:"Estimate the value and authenticity of objects — art, antiques, jewelry, and more. Can detect fakes. Hard success reveals precise value; Extreme finds hidden significance.", roll:"Base 5%" },
+  "Archaeology":             { desc:"Identify, date, and interpret artifacts, ruins, and ancient cultures. Places strange discoveries in historical context. Often overlaps with Occult for pre-human relics.", roll:"Base 1%" },
+  "Art/Craft":               { desc:"Create or appraise works of art — painting, writing, music, sculpting, etc. Specialization required (e.g., Art/Craft: Photography). Hard success produces exceptional work.", roll:"Base 5%" },
+  "Biology":                 { desc:"Knowledge of living organisms — plants, animals, physiology. Used to identify unusual creatures, explain biological anomalies, or understand what shouldn't exist.", roll:"Base 1%" },
+  "Disguise":                { desc:"Alter appearance to pass as another person or type of person. Opposed by Psychology or Spot Hidden when someone is suspicious. Requires props for major changes.", roll:"Base 5%" },
+  "Electrical Repair":       { desc:"Repair and maintain electrical systems and devices. Also used to sabotage, rewire, or jury-rig equipment. Complex tasks need tools and time.", roll:"Base 10%" },
+  "First Aid":               { desc:"Provide immediate emergency care. Restores 1D3 HP on success if applied within the hour. Can stabilize a Dying character. Only one attempt per incident per person.", roll:"Base 30%" },
+  "History":                 { desc:"Knowledge of historical events, cultures, and persons. Used to place artifacts in context, recognize historical figures, or recall relevant past events.", roll:"Base 5%" },
+  "Language (Other)":        { desc:"Speak and understand a foreign language. One specialization per skill purchase (e.g., Language: Latin). Used to read foreign tomes, communicate cross-border, or decipher inscriptions.", roll:"Base 1%" },
+  "Law":                     { desc:"Knowledge of legal systems, rights, and procedures. Knows what is and isn't legal; can work the system to gain advantage or protect an investigator from consequences.", roll:"Base 5%" },
+  "Library Use":             { desc:"Locate relevant information in libraries, archives, and reference collections. One of the most important investigator skills. A long research session may find Mythos tomes.", roll:"Base 20%" },
+  "Listen":                  { desc:"Detect sounds — footsteps, whispers, distant noises. Opposed by Stealth. Can substitute for Spot Hidden in total darkness. Bonus die with a listening device.", roll:"Base 20%" },
+  "Locksmith":               { desc:"Pick locks, bypass security mechanisms, and open safes. Requires tools; without them a penalty die applies. Hard success opens the lock faster and without trace.", roll:"Base 1%" },
+  "Mechanical Repair":       { desc:"Fix and maintain mechanical devices — engines, clocks, traps, machines. May need tools and spare parts. Used to sabotage machinery or improvise devices.", roll:"Base 10%" },
+  "Medicine":                { desc:"Advanced diagnosis and treatment beyond First Aid. Restores 1D3+1 HP; treats disease and poison. Requires equipment. Can identify causes of death from remains.", roll:"Base 1%" },
+  "Natural World":           { desc:"Knowledge of plants, animals, weather, and natural phenomena. Identify local wildlife, edible plants, and natural hazards. Spot when nature is wrong — or when something shouldn't exist.", roll:"Base 10%" },
+  "Navigate":                { desc:"Find your way using maps, stars, landmarks, or instruments. Works at sea, in wilderness, or in strange dimensions. Without tools, depends on observation and memory.", roll:"Base 10%" },
+  "Occult":                  { desc:"Folklore, superstitions, myths, and non-Mythos strange beliefs. Identify occult symbols, rituals, and secret societies. Does NOT cover the Mythos directly — that's Cthulhu Mythos skill.", roll:"Base 5%" },
+  "Photography":             { desc:"Take, develop, and analyze photographs. Detect photo manipulation or spot evidence others miss in an image. Hard success produces evidence-quality documentation.", roll:"Base 5%" },
+  "Pilot":                   { desc:"Fly aircraft or operate watercraft under difficult conditions. Specialization required per vehicle type (Pilot: Aircraft, Pilot: Boat). Routine operation needs no roll.", roll:"Base 1%" },
+  "Science (Astronomy)":     { desc:"Knowledge of celestial bodies, orbits, and astronomical events. Used to identify when and where the stars are 'right' — or to understand non-Euclidean stellar maps.", roll:"Base 1%" },
+  "Science (Pharmacy)":      { desc:"Knowledge of drugs, chemicals, and their effects. Compound medicines and poisons; identify unknown substances. Required for creating specific chemical aids.", roll:"Base 1%" },
+  "Spot Hidden":             { desc:"Notice hidden objects, concealed people, or suspicious details. One of the most used skills in play. Opposed by Stealth when tracking hidden targets. Always try Spot Hidden on crime scenes.", roll:"Base 25%" },
+  "Survival":                { desc:"Survive extreme environments — desert, arctic, jungle, at sea. Find water, build shelter, avoid natural hazards, and hunt for food. Without this skill the difficulty is Hard.", roll:"Base 10%" },
+  "Track":                   { desc:"Follow physical traces of a person or creature — footprints, broken branches, disturbed earth. Difficulty increases with time elapsed, rain, or hard surfaces.", roll:"Base 10%" },
+  "Cthulhu Mythos":          { desc:"Direct, terrible understanding of the true cosmos. Cannot be raised during character creation. Every point gained costs 1 SAN permanently. Max SAN = 99 minus your Cthulhu Mythos score.", roll:"Starts at 0% — gained from Mythos encounters and tomes only" },
+};
+
+// ============================================================
+// SKILLS
+// ============================================================
+function buildSkillsUI(){
+  const container = $("skillsContainer");
+  container.innerHTML = "";
+
+  for(const [catName, skills] of Object.entries(SKILL_CATEGORIES)){
+    const catDiv = document.createElement("div");
+    catDiv.className = "skills-cat";
+
+    const header = document.createElement("div");
+    header.className = "skills-cat-header";
+    header.innerHTML = `<span>${catName}</span><span style="opacity:0.5;font-size:0.8rem;">▾</span>`;
+    header.addEventListener("click", () => {
+      const body = catDiv.querySelector(".skills-cat-body");
+      body.style.display = body.style.display === "none" ? "block" : "none";
+      header.querySelector("span:last-child").textContent =
+        body.style.display === "none" ? "▸" : "▾";
+    });
+
+    const body = document.createElement("div");
+    body.className = "skills-cat-body";
+
+    // Column headers
+    const hRow = document.createElement("div");
+    hRow.className = "skill-col-headers";
+    hRow.innerHTML = "<span>Skill</span><span>Base</span><span>Occ</span><span>PI</span><span>Total</span><span></span>";
+    body.appendChild(hRow);
+
+    skills.forEach(skill => {
+      body.appendChild(makeSkillRow(skill.name, skill.base, catName));
+    });
+
+    catDiv.appendChild(header);
+    catDiv.appendChild(body);
+    container.appendChild(catDiv);
+  }
+}
+
+function makeSkillRow(name, base, category){
+  const row = document.createElement("div");
+  row.className = "skill-row";
+  row.dataset.skill = name;
+
+  const nameSpan = document.createElement("span");
+  nameSpan.className = "skill-name";
+  nameSpan.textContent = name;
+
+  // Attach tooltip if we have one
+  const tip = SKILL_TIPS[name];
+  if(tip){
+    nameSpan.className += " has-tip";
+    const tipBox = document.createElement("span");
+    tipBox.className = "tip-box";
+    tipBox.innerHTML = `<strong>${name}</strong>${tip.desc}<em>${tip.roll}</em>`;
+    nameSpan.appendChild(tipBox);
+  }
+
+  const baseIn = document.createElement("input");
+  baseIn.type = "number"; baseIn.value = base; baseIn.className = "skill-base";
+  baseIn.addEventListener("input", () => { skillState[name].base = +baseIn.value||0; recalcSkill(name); });
+
+  const occIn = document.createElement("input");
+  occIn.type = "number"; occIn.value = 0;
+  occIn.addEventListener("input", () => { skillState[name].occ = +occIn.value||0; recalcSkill(name); });
+
+  const piIn = document.createElement("input");
+  piIn.type = "number"; piIn.value = 0;
+  piIn.addEventListener("input", () => { skillState[name].pi = +piIn.value||0; recalcSkill(name); });
+
+  const totalIn = document.createElement("input");
+  totalIn.type = "number"; totalIn.readOnly = true; totalIn.className = "skill-total";
+
+  // Placeholder for remove btn column alignment
+  const spacer = document.createElement("span");
+
+  row.appendChild(nameSpan);
+  row.appendChild(baseIn);
+  row.appendChild(occIn);
+  row.appendChild(piIn);
+  row.appendChild(totalIn);
+  row.appendChild(spacer);
+
+  skillState[name] = { base, occ: 0, pi: 0, totalEl: totalIn, category };
+  recalcSkill(name);
+  return row;
+}
+
+function recalcSkill(name){
+  const s = skillState[name] || customSkillState[name];
+  if(!s || !s.totalEl) return;
+  s.totalEl.value = (s.base||0) + (s.occ||0) + (s.pi||0);
+}
+
+function highlightOccSkills(){
+  const prof = $("charProfession").value;
+  const occSkills = (prof && PROFESSIONS[prof]) ? PROFESSIONS[prof].occSkills : [];
+
+  document.querySelectorAll(".skill-row").forEach(row => {
+    const skillName = row.dataset.skill;
+    if(occSkills.includes(skillName)){
+      row.classList.add("occ-skill");
+    } else {
+      row.classList.remove("occ-skill");
+    }
+  });
+}
+
+function addCustomSkill(){
+  const name = $("customSkillName").value.trim();
+  const base = parseInt($("customSkillBase").value) || 1;
+  if(!name) return;
+  if(customSkillState[name]){ alert(`Skill "${name}" already exists.`); return; }
+
+  const container = $("customSkillsContainer");
+
+  // Col headers if first
+  if(Object.keys(customSkillState).length === 0){
+    const h = document.createElement("div");
+    h.className = "skill-col-headers";
+    h.innerHTML = "<span>Skill</span><span>Base</span><span>Occ</span><span>PI</span><span>Total</span><span></span>";
+    container.appendChild(h);
+  }
+
+  const row = document.createElement("div");
+  row.className = "skill-row";
+  row.dataset.skill = name;
+  row.dataset.custom = "1";
+
+  const nameSpan = document.createElement("span");
+  nameSpan.className = "skill-name"; nameSpan.textContent = name;
+
+  const baseIn = document.createElement("input");
+  baseIn.type="number"; baseIn.value=base; baseIn.className="skill-base";
+  baseIn.addEventListener("input",()=>{ customSkillState[name].base=+baseIn.value||0; recalcSkill(name); });
+
+  const occIn = document.createElement("input");
+  occIn.type="number"; occIn.value=0;
+  occIn.addEventListener("input",()=>{ customSkillState[name].occ=+occIn.value||0; recalcSkill(name); });
+
+  const piIn = document.createElement("input");
+  piIn.type="number"; piIn.value=0;
+  piIn.addEventListener("input",()=>{ customSkillState[name].pi=+piIn.value||0; recalcSkill(name); });
+
+  const totalIn = document.createElement("input");
+  totalIn.type="number"; totalIn.readOnly=true; totalIn.className="skill-total";
+
+  const removeBtn = document.createElement("button");
+  removeBtn.textContent="✕"; removeBtn.className="remove-btn";
+  removeBtn.onclick=()=>{ delete customSkillState[name]; row.remove(); };
+
+  row.appendChild(nameSpan); row.appendChild(baseIn); row.appendChild(occIn);
+  row.appendChild(piIn); row.appendChild(totalIn); row.appendChild(removeBtn);
+  container.appendChild(row);
+
+  customSkillState[name] = { base, occ:0, pi:0, totalEl:totalIn, category:"Custom" };
+  recalcSkill(name);
+
+  $("customSkillName").value = "";
+  $("customSkillBase").value = 1;
+}
+
+// ============================================================
+// INVENTORY TABS
+// ============================================================
+function switchInvTab(tab, btn){
+  document.querySelectorAll('.inv-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('invTab-weapons').style.display = tab==='weapons' ? 'block' : 'none';
+  document.getElementById('invTab-items').style.display   = tab==='items'   ? 'block' : 'none';
+  document.getElementById('invTab-magic').style.display   = tab==='magic'   ? 'block' : 'none';
+}
+
+// ============================================================
+// WEAPON CATALOG — RAW 7e data from Chaosium wiki
+// ============================================================
+const WEAPON_CATALOG = {
+  melee: [
+    { name:"Bow & Arrows",          skill:"Firearms (Bow)",     damage:"1D6+½DB",    range:"30 yds",       uses:"1",    ammo:"1",   mal:"97",  cost:"$7"    },
+    { name:"Brass Knuckles",         skill:"Fighting (Brawl)",   damage:"1D3+1+DB",   range:"Touch",        uses:"1",    ammo:"—",   mal:"—",   cost:"$1"    },
+    { name:"Bullwhip",               skill:"Fighting (Whip)",    damage:"1D3+½DB",    range:"10 ft",        uses:"1",    ammo:"—",   mal:"—",   cost:"$5"    },
+    { name:"Burning Torch",          skill:"Fighting (Brawl)",   damage:"1D6+burn",   range:"Touch",        uses:"1",    ammo:"—",   mal:"—",   cost:"$0.05" },
+    { name:"Blackjack / Cosh",       skill:"Fighting (Brawl)",   damage:"1D8+DB",     range:"Touch",        uses:"1",    ammo:"—",   mal:"—",   cost:"$2"    },
+    { name:"Club, Large",            skill:"Fighting (Brawl)",   damage:"1D8+DB",     range:"Touch",        uses:"1",    ammo:"—",   mal:"—",   cost:"$3"    },
+    { name:"Club, Small (nightstick)",skill:"Fighting (Brawl)",  damage:"1D6+DB",     range:"Touch",        uses:"1",    ammo:"—",   mal:"—",   cost:"$3"    },
+    { name:"Crossbow",               skill:"Firearms (Bow)",     damage:"1D8+2",      range:"50 yds",       uses:"½",    ammo:"1",   mal:"96",  cost:"$10"   },
+    { name:"Garrote",                skill:"Fighting (Garrote)", damage:"1D6+DB/rnd", range:"Touch",        uses:"1",    ammo:"—",   mal:"—",   cost:"$0.50" },
+    { name:"Hatchet / Sickle",       skill:"Fighting (Axe)",     damage:"1D6+1+DB",   range:"Touch",        uses:"1",    ammo:"—",   mal:"—",   cost:"$3"    },
+    { name:"Knife, Large (machete)", skill:"Fighting (Brawl)",   damage:"1D8+DB",     range:"Touch",        uses:"1",    ammo:"—",   mal:"—",   cost:"$4"    },
+    { name:"Knife, Medium",          skill:"Fighting (Brawl)",   damage:"1D4+2+DB",   range:"Touch",        uses:"1",    ammo:"—",   mal:"—",   cost:"$2"    },
+    { name:"Knife, Small (switchblade)",skill:"Fighting (Brawl)",damage:"1D4+DB",     range:"Touch",        uses:"1",    ammo:"—",   mal:"—",   cost:"$2"    },
+    { name:"Nunchaku",               skill:"Fighting (Flail)",   damage:"1D8+DB",     range:"Touch",        uses:"1",    ammo:"—",   mal:"—",   cost:"$1"    },
+    { name:"Rock, Thrown",           skill:"Throw",              damage:"1D4+½DB",    range:"STR/5 yds",    uses:"1",    ammo:"—",   mal:"—",   cost:"—"     },
+    { name:"Shuriken",               skill:"Throw",              damage:"1D3+½DB",    range:"STR/5 yds",    uses:"2",    ammo:"1-use",mal:"100", cost:"$0.50" },
+    { name:"Spear",                  skill:"Fighting (Spear)",   damage:"1D8+1",      range:"Touch",        uses:"1",    ammo:"—",   mal:"—",   cost:"$25"   },
+    { name:"Spear, Thrown",          skill:"Throw",              damage:"1D8+½DB",    range:"STR/5 yds",    uses:"1",    ammo:"—",   mal:"—",   cost:"$1"    },
+    { name:"Unarmed (Fist/Kick)",    skill:"Fighting (Brawl)",   damage:"1D3+DB",     range:"Touch",        uses:"1",    ammo:"—",   mal:"—",   cost:"—"     },
+  ],
+  handgun: [
+    { name:".22 Short Automatic",    skill:"Firearms (Handgun)", damage:"1D6",        range:"10 yds",       uses:"1(3)", ammo:"6",   mal:"100", cost:"$25"  },
+    { name:".25 Derringer",          skill:"Firearms (Handgun)", damage:"1D6",        range:"3 yds",        uses:"1",    ammo:"1",   mal:"100", cost:"$12"  },
+    { name:".32 / 7.65mm Revolver",  skill:"Firearms (Handgun)", damage:"1D8",        range:"15 yds",       uses:"1(3)", ammo:"6",   mal:"100", cost:"$15"  },
+    { name:".32 / 7.65mm Automatic", skill:"Firearms (Handgun)", damage:"1D8",        range:"15 yds",       uses:"1(3)", ammo:"8",   mal:"99",  cost:"$20"  },
+    { name:"Model P08 Luger",        skill:"Firearms (Handgun)", damage:"1D10",       range:"15 yds",       uses:"1(3)", ammo:"8",   mal:"99",  cost:"$75"  },
+    { name:".45 Revolver",           skill:"Firearms (Handgun)", damage:"1D10+2",     range:"15 yds",       uses:"1(3)", ammo:"6",   mal:"100", cost:"$30"  },
+    { name:".45 Automatic",          skill:"Firearms (Handgun)", damage:"1D10+2",     range:"15 yds",       uses:"1(3)", ammo:"7",   mal:"100", cost:"$40"  },
+  ],
+  rifle: [
+    { name:".22 Bolt-Action Rifle",  skill:"Firearms (Rifle/Shotgun)", damage:"1D6+1",    range:"30 yds",  uses:"1",    ammo:"6",   mal:"99",  cost:"$13"  },
+    { name:".30 Lever-Action Carbine",skill:"Firearms (Rifle/Shotgun)",damage:"2D6",      range:"50 yds",  uses:"1",    ammo:"6",   mal:"98",  cost:"$19"  },
+    { name:".45 Martini-Henry Rifle", skill:"Firearms (Rifle/Shotgun)",damage:"1D8+1D6+3",range:"80 yds",  uses:"⅓",    ammo:"1",   mal:"100", cost:"$20"  },
+    { name:"Col. Moran's Air Rifle",  skill:"Firearms (Rifle/Shotgun)",damage:"2D6+1",    range:"20 yds",  uses:"⅓",    ammo:"1",   mal:"88",  cost:"$200" },
+    { name:".303 Lee-Enfield",        skill:"Firearms (Rifle/Shotgun)",damage:"2D6+4",    range:"110 yds", uses:"1",    ammo:"10",  mal:"100", cost:"$50"  },
+    { name:".30-06 Bolt-Action Rifle",skill:"Firearms (Rifle/Shotgun)",damage:"2D6+4",    range:"110 yds", uses:"1",    ammo:"5",   mal:"100", cost:"$75"  },
+    { name:"Elephant Gun",            skill:"Firearms (Rifle/Shotgun)",damage:"3D6+4",    range:"100 yds", uses:"1-2",  ammo:"2",   mal:"100", cost:"$400" },
+  ],
+  shotgun: [
+    { name:"20-gauge Shotgun (2B)",        skill:"Firearms (Rifle/Shotgun)",damage:"2D6/1D6/1D3",      range:"10/20/50 yds", uses:"1-2", ammo:"2", mal:"100", cost:"$35"  },
+    { name:"16-gauge Shotgun (2B)",        skill:"Firearms (Rifle/Shotgun)",damage:"2D6+2/1D6+1/1D4",  range:"10/20/50 yds", uses:"1-2", ammo:"2", mal:"100", cost:"$40"  },
+    { name:"12-gauge Shotgun (2B)",        skill:"Firearms (Rifle/Shotgun)",damage:"4D6/2D6/1D6",      range:"10/20/50 yds", uses:"1-2", ammo:"2", mal:"100", cost:"$40"  },
+    { name:"12-gauge Shotgun (semi-auto)", skill:"Firearms (Rifle/Shotgun)",damage:"4D6/2D6/1D6",      range:"10/20/50 yds", uses:"1(2)",ammo:"5", mal:"100", cost:"$45"  },
+    { name:"12-gauge Sawed-off (2B)",      skill:"Firearms (Rifle/Shotgun)",damage:"4D6/1D6",          range:"5/10 yds",     uses:"1-2", ammo:"2", mal:"100", cost:"N/A"  },
+  ],
+  smg: [
+    { name:"Bergmann MP18/MP28",  skill:"Firearms (SMG)", damage:"1D10",   range:"20 yds", uses:"1(2)/auto", ammo:"20-32", mal:"96", cost:"$1,000" },
+    { name:"Thompson SMG",        skill:"Firearms (SMG)", damage:"1D10+2", range:"20 yds", uses:"1/auto",    ammo:"20-50", mal:"96", cost:"$200+"  },
+  ],
+  mg: [
+    { name:"Browning Auto Rifle M1918", skill:"Firearms (MG)", damage:"2D6+4", range:"90 yds",  uses:"1(2)/auto", ammo:"20",  mal:"100", cost:"$800"   },
+    { name:".30 Browning M1917A1",      skill:"Firearms (MG)", damage:"2D6+4", range:"150 yds", uses:"auto",      ammo:"250", mal:"96",  cost:"$3,000" },
+    { name:"Bren Gun",                  skill:"Firearms (MG)", damage:"2D6+4", range:"110 yds", uses:"1/auto",    ammo:"30-100",mal:"96", cost:"$3,000"},
+    { name:"Mark I Lewis Gun",          skill:"Firearms (MG)", damage:"2D6+4", range:"110 yds", uses:"auto",      ammo:"47-97",mal:"96",  cost:"$3,000"},
+    { name:"Vickers .303 MG",           skill:"Firearms (MG)", damage:"2D6+4", range:"110 yds", uses:"auto",      ammo:"250", mal:"—",   cost:"N/A"    },
+  ]
+};
+
+function populateWeaponCatalogItems(){
+  const cat = $("weaponCatalogCategory").value;
+  const sel = $("weaponCatalogItem");
+  sel.innerHTML = '<option value="">— Select weapon —</option>';
+  if(!cat || !WEAPON_CATALOG[cat]) return;
+  WEAPON_CATALOG[cat].forEach((w,i) => {
+    const o = document.createElement("option");
+    o.value = i;
+    o.textContent = `${w.name}  [${w.damage}]`;
+    sel.appendChild(o);
+  });
+}
+
+function addWeaponFromCatalog(){
+  const cat = $("weaponCatalogCategory").value;
+  const idx = $("weaponCatalogItem").value;
+  if(!cat || idx==="") return;
+  const w = WEAPON_CATALOG[cat][parseInt(idx)];
+  if(!w) return;
+  addWeaponRow(w);
+  $("weaponCatalogItem").value = "";
+}
+
+function allSkillNames(){
+  return [...Object.keys(skillState), ...Object.keys(customSkillState)].sort();
+}
+
+function addWeaponRow(data={}){
+  const list = $("weaponsList");
+  const row = document.createElement("div");
+  row.className = "weapon-row";
+
+  const mk = (ph, val="") => {
+    const i = document.createElement("input");
+    i.type="text"; i.placeholder=ph; i.value=val; return i;
+  };
+
+  const skillSel = document.createElement("select");
+  skillSel.style.cssText = "width:100%;font-size:0.8rem;padding:3px 5px;";
+  const emptyOpt = document.createElement("option");
+  emptyOpt.value=""; emptyOpt.textContent="— Skill —";
+  skillSel.appendChild(emptyOpt);
+  allSkillNames().forEach(n => {
+    const o = document.createElement("option");
+    o.value=n; o.textContent=n;
+    if(n===data.skill) o.selected=true;
+    skillSel.appendChild(o);
+  });
+
+  const rmBtn = document.createElement("button");
+  rmBtn.className="remove-btn"; rmBtn.textContent="✕"; rmBtn.onclick=()=>row.remove();
+
+  // columns: name / skill / damage / range / uses / ammo / mal / cost / remove
+  row.appendChild(mk("Name",     data.name||""));
+  row.appendChild(skillSel);
+  row.appendChild(mk("Damage",   data.damage||""));
+  row.appendChild(mk("Range",    data.range||""));
+  row.appendChild(mk("Uses/Rnd", data.uses||""));
+  row.appendChild(mk("Ammo/Mag", data.ammo||""));
+  row.appendChild(mk("Mal#",     data.mal||""));
+  row.appendChild(mk("Cost",     data.cost||""));
+  row.appendChild(rmBtn);
+  list.appendChild(row);
+}
+
+// ============================================================
+// ITEM CATALOG — RAW 7e data from Chaosium wiki
+// ============================================================
+const ITEM_CATALOG = {
+  medical: [
+    {name:"Aspirin (12 pills)",      cost:"$0.10"}, {name:"Epsom Salts",           cost:"$0.09/lb"},
+    {name:"Indigestion Medicine",    cost:"$0.25"}, {name:"Laxative (Nature's Remedy)",cost:"$0.25"},
+    {name:"Medical Case",            cost:"$10.45"},{name:"Forceps",               cost:"$3.59"},
+    {name:"Scalpel Set",             cost:"$1.39"}, {name:"Hypodermic Syringes",   cost:"$12.50"},
+    {name:"Gauze Bandages (5 yds)",  cost:"$0.69"}, {name:"Clinical Thermometer",  cost:"$0.69"},
+    {name:"Alcohol (half gallon)",   cost:"$0.20"}, {name:"Adhesive Plaster",      cost:"$0.29"},
+    {name:"Atomizer",                cost:"$1.39"}, {name:"Bed Pan",               cost:"$1.79"},
+    {name:"Wheelchair",              cost:"$39.95"},{name:"Maple Crutches",        cost:"$1.59"},
+    {name:"Metal Arch Supports",     cost:"$1.98"}, {name:"Leather Ankle Supports",cost:"$0.98"},
+  ],
+  outdoor: [
+    {name:"Cooking Kit",             cost:"$8.98"}, {name:"Camp Stove",            cost:"$6.10"},
+    {name:"Vacuum Bottle",           cost:"$0.89"}, {name:"Waterproof Blanket",    cost:"$5.06"},
+    {name:"Folding Camp Bed",        cost:"$3.65"}, {name:"Carbide Lamp",          cost:"$2.35"},
+    {name:"Searchlight",             cost:"$5.95"}, {name:"Gasoline Lantern",      cost:"$6.40"},
+    {name:"Kerosene Lantern",        cost:"$1.30"}, {name:"Dark Lantern",          cost:"$1.68"},
+    {name:"Electric Torch",          cost:"$2.40"}, {name:"Pen Light",             cost:"$1.00"},
+    {name:"Telescope",               cost:"$3.45"}, {name:"Binoculars",            cost:"$28.50"},
+    {name:"Field Glasses (3×–6×)",   cost:"$8.50"}, {name:"Jeweled Compass",       cost:"$3.25"},
+    {name:"Compass with Lid",        cost:"$2.85"}, {name:"Hunting Knife",         cost:"$2.35"},
+    {name:"Pocket Knife (2-blade)",  cost:"$1.20"}, {name:"Hand Axe",              cost:"$0.98"},
+    {name:"Hemp Twine",              cost:"$0.27"}, {name:"Coil Spring Animal Trap",cost:"$5.98"},
+    {name:"Bear Trap",               cost:"$11.43"},{name:"Fishing Rod & Tackle",  cost:"$9.35"},
+    {name:"Heavy Canvas Shoulder Bag",cost:"$3.45"},{name:"Waterproof Match Case", cost:"$0.48"},
+    {name:"Canteen (1 quart)",       cost:"$1.69"}, {name:"Steel Row Boat (seats 4)",cost:"$35.20"},
+    {name:"Canvas & Wood Canoe",     cost:"$75.00"},
+  ],
+  tools: [
+    {name:"Tool Outfit (20 tools)",  cost:"$14.90"},{name:"Hand Drill (+ 8 bits)", cost:"$6.15"},
+    {name:"Padlock",                 cost:"$0.95"}, {name:"Rope (50 ft)",          cost:"$8.60"},
+    {name:"Light Chain (per ft)",    cost:"$0.10"}, {name:"Crowbar",               cost:"$2.25"},
+    {name:"Hand Saw",                cost:"$1.65"}, {name:"Gasoline Blowtorch",    cost:"$4.45"},
+    {name:"Electricians Gloves",     cost:"$1.98"}, {name:"Shovel",                cost:"$0.95"},
+    {name:"Home Tool Set in Box",    cost:"$14.90"},{name:"Watchmaker's Tool Kit", cost:"$7.74"},
+    {name:"Jewelers 48-Piece Tool Set",cost:"$15.98"},
+  ],
+  investigator: [
+    {name:"Handcuffs",               cost:"$3.35"}, {name:"Extra Handcuff Key",    cost:"$0.28"},
+    {name:"Police Whistle",          cost:"$0.30"}, {name:"Dictaphone",            cost:"$39.95"},
+    {name:"Wire Recorder",           cost:"$129.95"},{name:"Wrist Watch",          cost:"$5.95"},
+    {name:"Gold Pocket Watch",       cost:"$35.10"},{name:"Self-filling Fountain Pen",cost:"$1.80"},
+    {name:"Mechanical Pencil",       cost:"$0.85"}, {name:"Writing Tablet",        cost:"$0.20"},
+    {name:"Sketch Pad",              cost:"$0.25"}, {name:"Briefcase",             cost:"$1.48"},
+    {name:"Pocket Magnifying Glass", cost:"$1.68"}, {name:"Pocket Microscope",     cost:"$0.58"},
+    {name:"110× Desk Microscope",    cost:"$17.50"},{name:"Remington Typewriter",  cost:"$40.00"},
+    {name:"Straightjacket",          cost:"$9.50"}, {name:"Wet Sponge Respirator", cost:"$1.95"},
+    {name:"Umbrella",                cost:"$1.79"}, {name:"Cigarettes (per pack)", cost:"$0.10"},
+    {name:"Box of Cigars",           cost:"$2.29"}, {name:"Bible",                 cost:"$3.98"},
+    {name:"Unabridged Dictionary",   cost:"$6.75"}, {name:"10-volume Encyclopedia",cost:"$49.00"},
+    {name:"Floor Safe (950 lbs.)",   cost:"$62.50"},{name:"Chemical Fire Extinguisher",cost:"$13.85"},
+    {name:"Complete Diving Suit",    cost:"$1,200.00"},
+  ],
+  clothing_m: [
+    {name:"Worsted Wool Dress Suit",  cost:"$17.95"},{name:"Cashmere Dress Suit",  cost:"$18.50"},
+    {name:"Outdoor Coat",             cost:"$9.95"}, {name:"Oxford Dress Shoes",   cost:"$6.95"},
+    {name:"Leather Work Shoes",       cost:"$4.95"}, {name:"Shaker Sweater",       cost:"$7.69"},
+    {name:"Felt Fedora",              cost:"$4.95"}, {name:"Straw Hat",            cost:"$1.95"},
+    {name:"Hiking Boots",             cost:"$7.25"}, {name:"Necktie, Silk",        cost:"$0.50"},
+    {name:"Leather Belt",             cost:"$1.35"}, {name:"Suspenders",           cost:"$0.79"},
+    {name:"Bathing Suit",             cost:"$3.45"},
+  ],
+  clothing_w: [
+    {name:"Chic Designer Dress",      cost:"$90.00+"},{name:"Silk Taffeta Frock",  cost:"$10.95"},
+    {name:"Gingham Dress",            cost:"$2.59"}, {name:"Blouse, Cotton",       cost:"$1.98"},
+    {name:"Worsted Wool Sweater",     cost:"$9.48"}, {name:"Spike-Heeled Shoes",   cost:"$4.45"},
+    {name:"Snug Velour Hat",          cost:"$4.44"}, {name:"Velour Coat w/ Fur",   cost:"$39.75"},
+    {name:"Brown Fox Fur Coat",       cost:"$198.00"},{name:"Silk Handbag",        cost:"$4.98"},
+    {name:"Outdoor Boots",            cost:"$2.59"}, {name:"Bathing Suit",         cost:"$4.95"},
+    {name:"Silk Hose (3 pairs)",      cost:"$2.25"},
+  ],
+  transport: [
+    {name:"Norton Motorcycle",        cost:"$95.00"},  {name:"Ford Model T",        cost:"$360.00"},
+    {name:"Ford Model A",             cost:"$450.00"},  {name:"Chevrolet Capitol",   cost:"$695.00"},
+    {name:"Chevrolet Roadster",       cost:"$570.00"},  {name:"Dodge Model S/1",     cost:"$985.00"},
+    {name:"Buick Model D-45",         cost:"$1,020.00"},{name:"Chrysler Model F-58", cost:"$1,045.00"},
+    {name:"Studebaker Touring",       cost:"$995.00"},  {name:"Packard Twin Six",    cost:"$2,950.00"},
+    {name:"Cadillac Type 55",         cost:"$2,240.00"},{name:"Pierce-Arrow",        cost:"$6,000.00"},
+    {name:"Duesenberg J",             cost:"$20,000"},  {name:"Rolls-Royce Silver Ghost",cost:"$6,750.00"},
+    {name:"Chevrolet Pickup Truck",   cost:"$545.00"},  {name:"Ford Model TT Truck", cost:"$490.00"},
+    {name:"Canvas & Wood Canoe",      cost:"$75.00"},
+  ],
+  ammo: [
+    {name:".22 Long Rifle (100)",    cost:"$0.54"},  {name:".22 Hollow Point (100)", cost:"$0.53"},
+    {name:".25 Rimfire (100)",       cost:"$1.34"},  {name:".32 Special (100)",      cost:"$5.95"},
+    {name:".30-06 Gov't (100)",      cost:"$7.63"},  {name:".32-20 Repeater (100)",  cost:"$2.97"},
+    {name:".38 Short Round (100)",   cost:"$1.75"},  {name:".38-55 Repeater (100)",  cost:"$6.60"},
+    {name:".44 Hi-Power (100)",      cost:"$4.49"},  {name:".45 Automatic (100)",    cost:"$4.43"},
+    {name:"10-Gauge Shell (25)",     cost:"$1.00"},  {name:"10-Gauge Shell (100)",   cost:"$3.91"},
+    {name:"12-Gauge Shell (25)",     cost:"$0.93"},  {name:"12-Gauge Shell (100)",   cost:"$3.63"},
+    {name:"16-Gauge Shell (25)",     cost:"$0.86"},  {name:"16-Gauge Shell (100)",   cost:"$3.34"},
+    {name:"20-Gauge Shell (25)",     cost:"$0.85"},  {name:"20-Gauge Shell (100)",   cost:"$3.30"},
+    {name:"Extra Magazine",          cost:"$1.90"},
+  ]
+};
+
+function populateItemCatalogItems(){
+  const cat = $("itemCatalogCategory").value;
+  const sel = $("itemCatalogItem");
+  sel.innerHTML = '<option value="">— Select item —</option>';
+  if(!cat || !ITEM_CATALOG[cat]) return;
+  ITEM_CATALOG[cat].forEach((item,i) => {
+    const o = document.createElement("option");
+    o.value = i;
+    o.textContent = `${item.name}  [${item.cost}]`;
+    sel.appendChild(o);
+  });
+}
+
+function addItemFromCatalog(){
+  const cat = $("itemCatalogCategory").value;
+  const idx = $("itemCatalogItem").value;
+  if(!cat || idx==="") return;
+  const item = ITEM_CATALOG[cat][parseInt(idx)];
+  if(!item) return;
+  addItemRow({ name:item.name, qty:1, cost:item.cost, notes:"" });
+  $("itemCatalogItem").value = "";
+}
+
+// ============================================================
+// ITEMS
+// ============================================================
+function addItemRow(data={}){
+  const list = $("itemsList");
+  const row = document.createElement("div");
+  row.className = "item-row";
+
+  const mk = (ph, val="", type="text") => {
+    const i = document.createElement("input");
+    i.type=type; i.placeholder=ph; i.value=val;
+    if(type==="number") i.min="0";
+    return i;
+  };
+
+  const rmBtn = document.createElement("button");
+  rmBtn.className="remove-btn"; rmBtn.textContent="✕"; rmBtn.onclick=()=>row.remove();
+
+  row.appendChild(mk("Name",  data.name||""));
+  row.appendChild(mk("Qty",   data.qty||1,"number"));
+  row.appendChild(mk("Cost",  data.cost||""));
+  row.appendChild(mk("Notes", data.notes||""));
+  row.appendChild(rmBtn);
+  list.appendChild(row);
+}
+
+// ============================================================
+// SPELL CATALOG — Core Keeper Rulebook 7e spells
+// Organized by category with MP cost, SAN cost, cast time
+// ============================================================
+const SPELL_CATALOG = {
+  contact: [
+    { name:"Call/Dismiss Azathoth",           mp:"Variable",  san:"1D10",   time:"Hours",    desc:"Summons the Blind Idiot God. All sanity is lost." },
+    { name:"Call/Dismiss Cthulhu",             mp:"Variable",  san:"1D10",   time:"Special",  desc:"Awakens Great Cthulhu from R'lyeh when the stars are right." },
+    { name:"Call/Dismiss Hastur",              mp:"Variable",  san:"1D10",   time:"Special",  desc:"Calls the King in Yellow; risk of appearance is very high." },
+    { name:"Call/Dismiss Nyarlathotep",        mp:"Variable",  san:"1D10",   time:"Special",  desc:"Summons the Crawling Chaos in one of its many forms." },
+    { name:"Call/Dismiss Shub-Niggurath",      mp:"Variable",  san:"1D10",   time:"Special",  desc:"Calls the Black Goat of the Woods; Dark Young may also appear." },
+    { name:"Call/Dismiss Yog-Sothoth",         mp:"Variable",  san:"1D10",   time:"Special",  desc:"Summons the Key and the Gate; tremendous SAN risk." },
+    { name:"Contact Deep One",                 mp:"1",         san:"1D3",    time:"1 round",  desc:"Establishes telepathic contact with a Deep One within range." },
+    { name:"Contact Ghoul",                    mp:"1",         san:"1D3",    time:"1 round",  desc:"Calls a ghoul to parley; the ghoul may or may not respond." },
+    { name:"Contact Nyarlathotep",             mp:"Special",   san:"1D10",   time:"Special",  desc:"Petitions a manifestation of Nyarlathotep directly." },
+    { name:"Contact Sand Dweller",             mp:"1",         san:"1D3",    time:"1 round",  desc:"Reaches out to a Sand Dweller; mutual language required." },
+    { name:"Summon/Bind Byakhee",              mp:"Variable",  san:"1D6",    time:"1 round",  desc:"Calls a Byakhee servant. Binding costs additional MP equal to Byakhee's POW." },
+    { name:"Summon/Bind Dark Young",           mp:"Variable",  san:"1D6",    time:"1 round",  desc:"Calls a Dark Young of Shub-Niggurath. Binding may fail." },
+    { name:"Summon/Bind Fire Vampire",         mp:"Variable",  san:"1D6",    time:"Special",  desc:"Calls fire vampires; must be performed at night near open flame." },
+    { name:"Summon/Bind Hunting Horror",       mp:"Variable",  san:"1D6",    time:"1 round",  desc:"Calls a Hunting Horror. Extremely dangerous if binding fails." },
+    { name:"Summon/Bind Nightgaunt",           mp:"Variable",  san:"1D3",    time:"1 round",  desc:"Calls faceless nightgaunts; binding requires MP vs. POW." },
+    { name:"Summon/Bind Servitor of the Outer Gods", mp:"Variable", san:"1D6", time:"Special", desc:"Calls a Servitor to dance and play. Deeply unsettling." },
+    { name:"Summon/Bind Star Vampire",         mp:"Variable",  san:"1D6",    time:"Special",  desc:"Summons an invisible Star Vampire; binding is temporary." },
+    { name:"Voorish Sign",                     mp:"1",         san:"0",      time:"1 round",  desc:"Aids casting and perception of invisible entities. No SAN cost." },
+  ],
+  combat: [
+    { name:"Blight/Bless Crop",               mp:"6",         san:"0/1D6",  time:"Special",  desc:"Causes an acre of vegetation to wither (Blight) or flourish (Bless). Blight costs 1D6 SAN." },
+    { name:"Breath of the Deep",              mp:"8",         san:"1D6",    time:"1 round",  desc:"Victim's lungs fill with seawater. Match POW vs. POW; victim must make CON rolls or drown." },
+    { name:"Cloud Memory",                    mp:"10",        san:"0",      time:"Special",  desc:"Erases knowledge of one specific event from victim's mind. Match POW vs. POW." },
+    { name:"Death Spell",                     mp:"Variable",  san:"1D8",    time:"Special",  desc:"Kills target outright. Enormous MP cost; match POW vs. POW on Resistance Table." },
+    { name:"Deflect Harm",                    mp:"3",         san:"0",      time:"Special",  desc:"Redirects physical harm from one being to another. Requires a personal item of each." },
+    { name:"Dust of Suleiman",               mp:"4",         san:"0",      time:"Special",  desc:"Creates a gray-green powder that burns extraplanar beings for 1D20 HP per dose. No SAN cost." },
+    { name:"Fist of Yog-Sothoth",             mp:"Variable",  san:"1D6",    time:"1 round",  desc:"Knocks target prone with invisible force. 1 MP per 2 STR of force. Range 10 yards." },
+    { name:"Shrivelling",                     mp:"2 per die", san:"1D6",    time:"1 round",  desc:"Each 2 MP spent deals 1D6 damage to target. Caster must succeed with POW vs. POW." },
+    { name:"Spectral Razor",                  mp:"2",         san:"1D3",    time:"1 round",  desc:"A blade of force deals 1D6 damage, ignoring physical armor. Can wound ethereal beings." },
+    { name:"The Dho-Hna Formula",             mp:"10",        san:"1D8",    time:"Special",  desc:"Tears a window between dimensions, potentially banishing target or caster." },
+    { name:"Wither Limb",                     mp:"10",        san:"1D6",    time:"1 round",  desc:"Permanently withers one of the target's limbs. Match POW vs. POW." },
+    { name:"Wrack",                           mp:"Variable",  san:"1D6",    time:"1 round",  desc:"Causes agonizing pain. Each MP spent = 1 round target is incapacitated." },
+  ],
+  protection: [
+    { name:"Bless Blade",                     mp:"POW",       san:"1D4",    time:"1 hour",   desc:"Permanently enchants a metal blade to harm entities otherwise immune to weapons. Costs 1 POW." },
+    { name:"Bind Enemy",                      mp:"Variable",  san:"0",      time:"1 day",    desc:"Prevents target from harming caster for 7 days. Requires effigy with target's personal item." },
+    { name:"Elder Sign",                      mp:"3",         san:"0",      time:"Special",  desc:"Creates a warding sign that repels and weakens Mythos entities. Very useful for protection." },
+    { name:"Flesh Ward",                      mp:"3",         san:"1D3",    time:"1 round",  desc:"Creates a temporary field absorbing 6 HP of damage. Cannot be used on others." },
+    { name:"Mists of R'lyeh",                mp:"1",         san:"0",      time:"1 round",  desc:"Creates obscuring mist, blocking line of sight in a small area." },
+    { name:"Powder of Ibn-Ghazi",             mp:"4",         san:"0",      time:"Special",  desc:"Reveals invisible or ethereal creatures. The powder burns them for 1D6 HP." },
+    { name:"Voorish Sign",                    mp:"1",         san:"0",      time:"1 round",  desc:"Bolsters other spell castings; also allows vision of invisible entities nearby." },
+    { name:"Warding",                         mp:"Variable",  san:"0",      time:"1 hour",   desc:"Establishes an area ward; entities must exceed MP with their POW to cross." },
+  ],
+  knowledge: [
+    { name:"Augur",                           mp:"4",         san:"1D2",    time:"Special",  desc:"Grants cryptic portents of the future. POW×5 chance to interpret the vision correctly." },
+    { name:"Brew Dream Drug",                 mp:"4+",        san:"2",      time:"5 hours",  desc:"Creates a drug that allows group travel into the Dreamlands. Each extra dose costs +1 MP." },
+    { name:"Clairvoyance",                    mp:"2",         san:"0",      time:"1 round",  desc:"The caster can see a known place at a distance as if present there for 1D10 minutes." },
+    { name:"Conjure Glass of Mortlan",        mp:"6",         san:"1D8",    time:"Special",  desc:"Crystal ball ritual that shows scenes from the past. Each viewer also loses 1D6 SAN." },
+    { name:"Dream Vision",                    mp:"Variable",  san:"1D3",    time:"Sleep",    desc:"Sends a dream vision to a sleeping target. Cost depends on distance and detail." },
+    { name:"Find Gate",                       mp:"3",         san:"0",      time:"1 round",  desc:"Reveals the presence and rough nature of nearby dimensional gates." },
+    { name:"Mental Suggestion",               mp:"10",        san:"0",      time:"Special",  desc:"Plants a post-hypnotic command in target's mind. POW vs. POW; lasts 1D6 days." },
+    { name:"Scrying",                         mp:"4",         san:"1D3",    time:"Special",  desc:"Extended divination ritual to locate a known person or object anywhere." },
+    { name:"Second Sight",                    mp:"2",         san:"0",      time:"1 round",  desc:"Reveals auras and enchantments; identifies Mythos taint on persons or objects." },
+    { name:"Voorish Sign",                    mp:"1",         san:"0",      time:"1 round",  desc:"Makes invisible things faintly visible for one round. Also aids other castings." },
+  ],
+  transformation: [
+    { name:"Bat Form",                        mp:"12",        san:"1D8",    time:"1 round",  desc:"Caster becomes a large bat at sunset; reverts at sunrise. Retains intelligence." },
+    { name:"Body Warping of Gorgoroth",       mp:"6+",        san:"2D6",    time:"1D6+4 min",desc:"Permanently alters caster's physical form. Costs 1 POW each casting. Cannot target others." },
+    { name:"Become Spectral Hunter",          mp:"Special",   san:"All",    time:"Special",  desc:"Transforms target into a Spectral Hunter. Target loses all SAN. Cannot be undone." },
+    { name:"Consume Likeness",                mp:"10",        san:"1D6",    time:"Special",  desc:"Caster assumes the appearance of a freshly dead person. Lasts until dismissed." },
+    { name:"Lend Gate",                       mp:"Variable",  san:"1D6",    time:"Special",  desc:"Temporarily extends a dimensional gate to encompass another location or being." },
+    { name:"Mindblast",                       mp:"2",         san:"0",      time:"1 round",  desc:"Reduces target INT by 1D10 permanently if POW overcomes target's INT on Resistance Table." },
+  ],
+  mind: [
+    { name:"Apportion Ka",                    mp:"Special",   san:"2D10",   time:"Special",  desc:"Removes a vital organ from the body, storing the caster's life-essence within it. 1 POW per organ." },
+    { name:"Bind Soul",                       mp:"10",        san:"3",      time:"Special",  desc:"Imprisons a human soul in a vessel. Body dies at 2 CON per day if soul isn't freed." },
+    { name:"Cloud Memory",                    mp:"10",        san:"0",      time:"Special",  desc:"Permanently erases memory of one specific event. Target has nightmares about it still." },
+    { name:"Dominate",                        mp:"Variable",  san:"0",      time:"1 round",  desc:"Bends target's will to caster's commands if POW overcomes target's. Lasts 1D6 hours." },
+    { name:"Mental Suggestion",               mp:"10",        san:"0",      time:"Special",  desc:"Plants a single post-hypnotic command. Target believes it is their own idea." },
+    { name:"Mindblast",                       mp:"2",         san:"0",      time:"1 round",  desc:"Permanently reduces target's INT by 1D10 on successful POW vs. INT roll." },
+    { name:"Nightmare",                       mp:"3",         san:"1D3",    time:"Sleep",    desc:"Afflicts a sleeping target with terrifying nightmares; target wakes exhausted and loses 1D3 SAN." },
+    { name:"Send Dreams",                     mp:"Variable",  san:"1D3",    time:"Sleep",    desc:"Sends specific dream content to a known sleeping target at any distance." },
+    { name:"Steal Enchantment",               mp:"Variable",  san:"1D4",    time:"Special",  desc:"Strips a magical enchantment from an item or person and places it in another vessel." },
+  ],
+  creation: [
+    { name:"Alter Weather",                   mp:"10+ per change", san:"1/level", time:"3 min/level", desc:"Changes weather in a 2-mile radius. 10 MP per level of change; 1 SAN per participant." },
+    { name:"Attract Fish",                    mp:"2",         san:"0",      time:"2 min",    desc:"Attracts 1D100 local fish to an area. Useful but humble. No SAN cost." },
+    { name:"Baneful Dust of Hermes Trismegistus", mp:"4",   san:"0",      time:"Special",  desc:"Creates gold dust that burns extraterrestrial beings for 2D6 HP per dose. 16 doses per batch." },
+    { name:"Black Binding",                   mp:"16",        san:"1D6",    time:"1 week",   desc:"Raises an ordinary zombie from a corpse. The corpse continues to rot." },
+    { name:"Create Gate",                     mp:"Special",   san:"1D10",   time:"Special",  desc:"Establishes a permanent dimensional gate. Enormous MP cost; requires ritual and rare materials." },
+    { name:"Create Scrying Window",           mp:"10",        san:"1D6",    time:"Special",  desc:"Creates a permanent mirror or pool for clairvoyance use." },
+    { name:"Enchant Club/Knife/Spear",        mp:"POW",       san:"1D4",    time:"1 day",    desc:"Enchants a weapon to harm entities immune to normal weapons. Costs 1 permanent POW." },
+    { name:"Enchant Knife",                   mp:"1 POW",     san:"1D6",    time:"1 day",    desc:"The knife can cut ethereal and magical entities. Enchantment is permanent." },
+    { name:"Enchant Whistle",                 mp:"10",        san:"1D6",    time:"Special",  desc:"Creates a whistle that summons Byakhee when blown under the right stars." },
+    { name:"Eye of Light and Darkness",       mp:"1 POW",     san:"1D6",    time:"Special",  desc:"Creates a magical lamp that reveals hidden things and Mythos creatures within 10 yards." },
+    { name:"Implant Fear",                    mp:"5",         san:"0",      time:"1 round",  desc:"Implants a specific terror or phobia into the target's mind permanently. POW vs. POW." },
+    { name:"Powder of Ibn-Ghazi",             mp:"4",         san:"0",      time:"Special",  desc:"Ritual to create the Powder. Visible for 2D6 rounds after application." },
+  ],
+};
+
+function populateSpellCatalogItems(){
+  const cat = $("spellCatalogCategory").value;
+  const sel = $("spellCatalogItem");
+  sel.innerHTML = '<option value="">— Select spell —</option>';
+  if(!cat || !SPELL_CATALOG[cat]) return;
+  SPELL_CATALOG[cat].forEach((sp,i) => {
+    const o = document.createElement("option");
+    o.value = i;
+    o.textContent = `${sp.name}  [${sp.mp} MP / ${sp.san} SAN]`;
+    sel.appendChild(o);
+  });
+}
+
+function addSpellFromCatalog(){
+  const cat = $("spellCatalogCategory").value;
+  const idx = $("spellCatalogItem").value;
+  if(!cat || idx==="") return;
+  const sp = SPELL_CATALOG[cat][parseInt(idx)];
+  if(!sp) return;
+  addSpellRow({ name:sp.name, mp:sp.mp, san:sp.san, time:sp.time, firstCast:false, notes:sp.desc });
+  $("spellCatalogItem").value = "";
+}
+
+function addSpellRow(data={}){
+  const list = $("spellsList");
+  const row = document.createElement("div");
+  row.className = "spell-row";
+
+  const mkText = (ph, val="", cls="") => {
+    const i = document.createElement("input");
+    i.type="text"; i.placeholder=ph; i.value=val;
+    if(cls) i.className=cls;
+    return i;
+  };
+  const mkNum = (ph, val="") => {
+    const i = document.createElement("input");
+    i.type="text"; i.placeholder=ph; i.value=val; return i;
+  };
+
+  // First-cast checkbox
+  const fcDiv = document.createElement("div");
+  fcDiv.className = "spell-firstcast";
+  const fcCheck = document.createElement("input");
+  fcCheck.type = "checkbox";
+  fcCheck.checked = !!data.firstCast;
+  fcCheck.title = "Check when Hard POW roll for first casting is complete";
+  fcCheck.addEventListener("change", () => {
+    row.classList.toggle("first-cast-done", fcCheck.checked);
+  });
+  fcDiv.appendChild(fcCheck);
+  if(data.firstCast) row.classList.add("first-cast-done");
+
+  const rmBtn = document.createElement("button");
+  rmBtn.className="remove-btn"; rmBtn.textContent="✕"; rmBtn.onclick=()=>row.remove();
+
+  row.appendChild(mkText("Spell name", data.name||"", "spell-name-input"));
+  row.appendChild(mkNum("MP",          data.mp||""));
+  row.appendChild(mkNum("SAN",         data.san||""));
+  row.appendChild(mkText("Cast time",  data.time||""));
+  row.appendChild(fcDiv);
+  row.appendChild(mkText("Notes / source", data.notes||""));
+  row.appendChild(rmBtn);
+  list.appendChild(row);
+}
+
+// ============================================================
+// POINT BUY SYSTEM
+// ============================================================
+const PB_BUDGET   = 460;  // 8 stats × 40 base = 320 pre-spent; total pool to distribute = 460 → each stat could reach ~57 on average (balanced)
+const PB_MIN      = 15;   // absolute minimum per stat
+const PB_MAX      = 80;   // absolute maximum per stat before age mods
+const PB_BASE     = 40;   // starting value for each stat
+const PB_STATS    = ["STR","CON","DEX","APP","POW","SIZ","INT","EDU"];
+
+let pbValues = {};
+
+function setCreationMethod(method){
+  const isRoll = method === 'roll';
+  $("tabRoll").classList.toggle("active", isRoll);
+  $("tabBuy").classList.toggle("active", !isRoll);
+  $("creationRoll").style.display = isRoll ? "" : "none";
+  $("creationBuy").style.display  = isRoll ? "none" : "";
+  document.body.classList.toggle("pb-mode", !isRoll);
+
+  if(!isRoll) initPointBuy();
+}
+
+function initPointBuy(){
+  // Seed from current raw values if they exist; otherwise use base
+  PB_STATS.forEach(s => {
+    const cur = parseInt($(`stat${s}_raw`).value);
+    pbValues[s] = (!isNaN(cur) && cur >= PB_MIN && cur <= PB_MAX) ? cur : PB_BASE;
+  });
+  renderPointBuy();
+}
+
+function resetPointBuy(){
+  PB_STATS.forEach(s => pbValues[s] = PB_BASE);
+  renderPointBuy();
+}
+
+function pbSpent(){
+  return PB_STATS.reduce((sum, s) => sum + (pbValues[s] - PB_BASE), 0);
+}
+
+function pbRemaining(){
+  return PB_BUDGET - pbSpent();
+}
+
+function pbAdj(stat, delta){
+  const cur  = pbValues[stat] || PB_BASE;
+  const next = cur + delta;
+  if(next < PB_MIN || next > PB_MAX) return;
+  if(delta > 0 && pbRemaining() < delta) {
+    alert(`Not enough points! You have ${pbRemaining()} remaining.`);
+    return;
+  }
+  pbValues[stat] = next;
+  renderPointBuy();
+}
+
+function renderPointBuy(){
+  const remaining = pbRemaining();
+  const total     = PB_BUDGET;
+  const pct       = Math.min(100, Math.max(0, ((total - remaining) / total) * 100));
+
+  $("pbRemaining").textContent = remaining;
+
+  const fill = $("pbBudgetFill");
+  fill.style.width = pct + "%";
+  fill.className = "pb-budget-fill" + (pct >= 95 ? " danger" : pct >= 75 ? " warning" : "");
+
+  PB_STATS.forEach(s => {
+    $(`stat${s}_raw`).value = pbValues[s];
+    syncMod(s, false); // also updates mod + half + fifth
+  });
+  updateDodgeBase();
+}
+
+// ============================================================
+// COLLECT / APPLY DATA
+// ============================================================
+function collectData(){
+  const g = id => $(id) ? $(id).value : "";
+  const gn = id => parseFloat($(id)?.value)||0;
+
+  const data = {
+    character: {
+      name:       g("charName"),
+      gender:     g("charGender"),
+      age:        g("charAge"),
+      region:     g("charRegion"),
+      profession: g("charProfession"),
+      background: g("charBackground"),
+      statMode:   g("statMode"),
+      statsRaw: { STR:gn("statSTR_raw"),CON:gn("statCON_raw"),DEX:gn("statDEX_raw"),APP:gn("statAPP_raw"),POW:gn("statPOW_raw"),SIZ:gn("statSIZ_raw"),INT:gn("statINT_raw"),EDU:gn("statEDU_raw") },
+      statsMod: { STR:gn("statSTR_mod"),CON:gn("statCON_mod"),DEX:gn("statDEX_mod"),APP:gn("statAPP_mod"),POW:gn("statPOW_mod"),SIZ:gn("statSIZ_mod"),INT:gn("statINT_mod"),EDU:gn("statEDU_mod") },
+      agePenalty: g("agePenalty"),
+      derived: { HP:gn("derivedHP"),MP:gn("derivedMP"),SAN:gn("derivedSAN"),Luck:gn("derivedLuck"),DB:g("derivedDB"),Build:gn("derivedBuild"),Move:gn("derivedMove") },
+      portraitUrl: $("portraitPreview").src || "",
+      creditRating: g("creditRatingRange")
+    },
+    skills: {},
+    customSkills: {},
+    weapons: [],
+    items: [],
+    spells: [],
+    theme: document.body.className.match(/theme-\S+/)?.[0] || "theme-gothic",
+    darkMode: document.body.classList.contains("dark-mode")
+  };
+
+  Object.entries(skillState).forEach(([name,s]) => {
+    data.skills[name] = { base:s.base, occ:s.occ, pi:s.pi, category:s.category };
+  });
+  Object.entries(customSkillState).forEach(([name,s]) => {
+    data.customSkills[name] = { base:s.base, occ:s.occ, pi:s.pi, category:s.category };
+  });
+
+  document.querySelectorAll("#weaponsList .weapon-row").forEach(row => {
+    const inputs = row.querySelectorAll("input");
+    const sel    = row.querySelector("select");
+    data.weapons.push({ name:inputs[0].value, skill:sel.value, damage:inputs[1].value, range:inputs[2].value, uses:inputs[3].value, ammo:inputs[4].value, mal:inputs[5].value, cost:inputs[6].value });
+  });
+
+  document.querySelectorAll("#itemsList .item-row").forEach(row => {
+    const inputs = row.querySelectorAll("input");
+    data.items.push({ name:inputs[0].value, qty:inputs[1].value, cost:inputs[2].value, notes:inputs[3].value });
+  });
+
+  document.querySelectorAll("#spellsList .spell-row").forEach(row => {
+    const inputs = row.querySelectorAll("input[type='text'], input[type='number']");
+    const cb     = row.querySelector("input[type='checkbox']");
+    data.spells.push({
+      name:      inputs[0]?.value || "",
+      mp:        inputs[1]?.value || "",
+      san:       inputs[2]?.value || "",
+      time:      inputs[3]?.value || "",
+      firstCast: cb?.checked || false,
+      notes:     inputs[4]?.value || ""
+    });
+  });
+
+  return data;
+}
+
+function applyData(data){
+  if(!data) return;
+  const c = data.character || {};
+
+  $("charName").value       = c.name       || "";
+  $("charGender").value     = c.gender     || "male";
+  $("charAge").value        = c.age        || "";
+  $("charRegion").value     = c.region     || "";
+  $("charProfession").value = c.profession || "";
+  $("charBackground").value = c.background || "";
+  $("statMode").value       = c.statMode   || "raw";
+  $("agePenalty").value     = c.agePenalty || "STR";
+  $("creditRatingRange").value = c.creditRating || "";
+
+  const STATS = ["STR","CON","DEX","APP","POW","SIZ","INT","EDU"];
+  if(c.statsRaw) STATS.forEach(s => { $(`stat${s}_raw`).value = c.statsRaw[s]||""; });
+  if(c.statsMod) STATS.forEach(s => { $(`stat${s}_mod`).value = c.statsMod[s]||""; });
+  STATS.forEach(s => syncMod(s, true)); // refresh half/fifth
+
+  if(c.derived){
+    ["HP","MP","SAN","Luck","Build","Move"].forEach(k => { $(`derived${k}`).value = c.derived[k]||""; });
+    $("derivedDB").value = c.derived.DB || "";
+  }
+
+  if(c.portraitUrl && c.portraitUrl.startsWith("http")){
+    $("portraitPreview").src = c.portraitUrl;
+    $("portraitUrl").value   = c.portraitUrl;
+  }
+
+  onAgeChange();
+  onProfessionChange();
+
+  // Re-apply skill values
+  if(data.skills){
+    Object.entries(data.skills).forEach(([name,s]) => {
+      if(skillState[name]){
+        skillState[name].base = s.base||0;
+        skillState[name].occ  = s.occ||0;
+        skillState[name].pi   = s.pi||0;
+        const row = document.querySelector(`.skill-row[data-skill="${CSS.escape(name)}"]`);
+        if(row){
+          const inputs = row.querySelectorAll("input");
+          inputs[0].value = s.base||0;
+          inputs[1].value = s.occ||0;
+          inputs[2].value = s.pi||0;
+        }
+        recalcSkill(name);
+      }
+    });
+  }
+
+  // Rebuild custom skills
+  $("customSkillsContainer").innerHTML = "";
+  Object.keys(customSkillState).forEach(k => delete customSkillState[k]);
+  if(data.customSkills){
+    Object.entries(data.customSkills).forEach(([name,s]) => {
+      $("customSkillName").value = name;
+      $("customSkillBase").value = s.base||1;
+      addCustomSkill();
+      if(customSkillState[name]){
+        customSkillState[name].occ = s.occ||0;
+        customSkillState[name].pi  = s.pi||0;
+        const row = document.querySelector(`.skill-row[data-skill="${CSS.escape(name)}"]`);
+        if(row){
+          const inputs = row.querySelectorAll("input");
+          inputs[1].value = s.occ||0;
+          inputs[2].value = s.pi||0;
+        }
+        recalcSkill(name);
+      }
+    });
+  }
+
+  // Weapons
+  $("weaponsList").innerHTML = "";
+  (data.weapons||[]).forEach(w => addWeaponRow(w));
+
+  // Items
+  $("itemsList").innerHTML = "";
+  (data.items||[]).forEach(i => addItemRow(i));
+
+  // Spells
+  $("spellsList").innerHTML = "";
+  (data.spells||[]).forEach(s => addSpellRow(s));
+
+  // Theme + dark mode
+  if(data.theme){
+    THEMES.forEach(t => document.body.classList.remove(t));
+    document.body.classList.add(data.theme);
+    $("themeSelect").value = data.theme;
+  }
+  if(data.darkMode !== undefined){
+    applyDarkMode(data.darkMode);
+    localStorage.setItem("coc_dark", data.darkMode ? "1" : "0");
+  }
+}
+
+// ============================================================
+// SAVE / LOAD / EXPORT / IMPORT
+// ============================================================
+function saveJSON(e){
+  const data = collectData();
+  const name = data.character.name || "investigator";
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type:"application/json" });
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement("a");
+  a.href = url;
+  a.download = name.replace(/[^a-z0-9_\-]/gi,"_") + ".json";
+  a.click();
+  URL.revokeObjectURL(url);
+  // Brief visual feedback
+  const btn = e.target;
+  const orig = btn.textContent;
+  btn.textContent = "✓ Saved!";
+  setTimeout(()=>{ btn.textContent = orig; }, 1500);
+}
+
+function loadJSON(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      const data = JSON.parse(ev.target.result);
+      applyData(data);
+    } catch(err) {
+      alert("Could not load file — invalid JSON.\n\n" + err.message);
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = ""; // allow re-loading same file
+}
+
+// ============================================================
+// PROFESSION DROPDOWN
+// ============================================================
+function buildProfessionDropdown(){
+  const sel = $("charProfession");
+  Object.keys(PROFESSIONS).sort().forEach(p => {
+    const o = document.createElement("option");
+    o.value = p; o.textContent = p;
+    sel.appendChild(o);
+  });
+}
+
+// ============================================================
+// INIT
+// ============================================================
+(function init(){
+  // Restore theme
+  const savedTheme = localStorage.getItem("coc_theme") || "theme-gothic";
+  THEMES.forEach(t => document.body.classList.remove(t));
+  document.body.classList.add(savedTheme);
+  $("themeSelect").value = savedTheme;
+
+  // Restore dark mode (gothic defaults to dark)
+  const savedDark = localStorage.getItem("coc_dark");
+  const defaultDark = savedDark === null ? (savedTheme === "theme-gothic") : savedDark === "1";
+  applyDarkMode(defaultDark);
+
+  buildProfessionDropdown();
+  buildSkillsUI();
+})();
+
+// ============================================================
+// RULES TABS
+// ============================================================
+function switchRulesTab(tab, btn){
+  document.querySelectorAll('.rules-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  ['chargen','skills','combat','sanity'].forEach(t => {
+    const el = document.getElementById(`rtab-${t}`);
+    if(el) el.style.display = t === tab ? '' : 'none';
+  });
+  // Re-expand if collapsed
+  document.getElementById('rulesPanel').classList.remove('collapsed');
+}
+
+function toggleRulesPanel(){
+  const panel = document.getElementById('rulesPanel');
+  const isCollapsed = panel.classList.toggle('collapsed');
+  document.querySelector('.rules-tab-close').textContent = isCollapsed ? '▼ Show Rules' : '▲ Hide';
+}
+
+// ============================================================
+// PDF EXPORT
+// ============================================================
+function exportPDF(){
+  // Ensure all panels are expanded for printing
+  document.querySelectorAll('.panel').forEach(p => {
+    const body = p.querySelector('.panel-body');
+    if(body) body.style.display = '';
+  });
+  // Brief delay for layout, then print
+  setTimeout(() => {
+    window.print();
+  }, 120);
+}
+</script>
+</body>
+</html>
